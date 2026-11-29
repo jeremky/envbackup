@@ -19,6 +19,11 @@
   // ─── IA ───────────────────────────────────────────────────────────────
 
   "agent": {
+    "commit_message_model": {
+      "provider": "zed.dev",
+      "model": "claude-opus-5-5",
+      "enable_thinking": false
+    },
     "default_profile": "ask",
     "enable_feedback": false,
     "enabled": true,
