@@ -22,10 +22,10 @@
       "class": "proton.vpn.app.gtk"
     },
     {
-      "class": "com.mitchellh.ghostty"
+      "class": "org.gnome.TextEditor"
     },
     {
-      "class": "org.gnome.TextEditor"
+      "class": "org.gnome.DejaDup"
     }
   ],
   "skiptaskbarhidden": [],
