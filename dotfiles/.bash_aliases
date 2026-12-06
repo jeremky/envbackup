@@ -114,11 +114,6 @@ if command -v htop &>/dev/null; then
   alias top='htop'
 fi
 
-# ncdu: TreeSize equivalent
-if command -v ncdu &>/dev/null; then
-  alias ncdu='ncdu --color dark'
-fi
-
 # rg: faster than grep
 if command -v rg &>/dev/null; then
   alias rg='rg -i --no-ignore'

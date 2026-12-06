@@ -84,9 +84,6 @@ fi
 # ip: ifconfig replacement
 command -v ip &>/dev/null && alias ifc='ip -br -c addr | grep -vw lo'
 
-# ncdu: TreeSize equivalent
-command -v ncdu &>/dev/null && alias ncdu='ncdu --color dark'
-
 # rg: faster than grep
 command -v rg &>/dev/null && alias rg='rg -i'
 
