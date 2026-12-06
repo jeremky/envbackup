@@ -5,20 +5,3 @@ sort_dir_first = true
 show_hidden    = true
 linemode       = "size"
 scrolloff      = 5
-
-[opener]
-vim = [
-  { run = 'vim %s', block = true, desc = "Vim", for = "unix" },
-]
-helix = [
-  { run = 'hx %s', block = true, desc = "Helix", for = "unix" },
-]
-zed = [
-  { run = 'zedit %s', orphan = true, desc = "Zed", for = "unix" },
-]
-
-[open]
-prepend_rules = [
-  { mime = "text/*", use = ["vim", "helix", "zed"] },
-  { url = "*.{md,toml,yaml,yml,json,sh,py}", use = ["vim", "helix", "zed"] },
-]
