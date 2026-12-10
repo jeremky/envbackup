@@ -63,8 +63,8 @@
 	"window-props": {
 		"x": 22,
 		"y": 19,
-		"width": 1760,
-		"height": 1032,
+		"width": 1800,
+		"height": 1072,
 		"maximized": false
 	},
 	"userInfo": {
@@ -393,6 +393,10 @@
 			{
 				"appName": "9c203b6ed35846e8a4a9ff1e314f6593",
 				"title": "Elite Dangerous"
+			},
+			{
+				"appName": "1832934376",
+				"title": "EMPTY SHELL"
 			},
 			{
 				"appName": "amzn1.adg.product.21965245-d668-4a8f-818a-38133698587b",
