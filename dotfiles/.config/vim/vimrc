@@ -227,7 +227,7 @@ if 1
     for l:color in uniq(sort(map(values(s:modes), 'v:val[1]')))
       call s:Hi('StlMode_' . l:color, 'mantle', l:color, 'bold')
     endfor
-    call s:Hi('StlFile',     'text',     'mantle')
+    call s:Hi('StlFile',     'subtext0', 'mantle')
     call s:Hi('StlFlag',     'peach',    'mantle')
     call s:Hi('StlInfo',     'overlay0', 'mantle')
     call s:Hi('StlPos',      'subtext0', 'mantle')
