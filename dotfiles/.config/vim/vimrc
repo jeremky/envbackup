@@ -176,57 +176,47 @@ if 1
 
   " ─── statusline ────────────────────────────────────────────────────────
 
-  " mode() letter -> [label, color], as lightline's mode_map and fallbacks
+  " mode() letter -> [label, color], 3-letter labels so the bar never shifts
   let s:modes = {
-        \ 'n': ['NORMAL', 'blue'],   'i': ['INSERT', 'teal'],
-        \ 'v': ['VISUAL', 'mauve'],  'V': ['V-LINE', 'mauve'],
-        \ "\<C-v>": ['V-BLOCK', 'mauve'],
-        \ 's': ['SELECT', 'mauve'],  'S': ['S-LINE', 'mauve'],
-        \ "\<C-s>": ['S-BLOCK', 'mauve'],
-        \ 'R': ['REPLACE', 'red'],   'c': ['COMMAND', 'blue'],
-        \ 't': ['TERMINAL', 'teal'],
+        \ 'n': ['NOR', 'blue'],     'i': ['INS', 'green'],
+        \ 'v': ['VIS', 'mauve'],    'V': ['V-L', 'mauve'],
+        \ "\<C-v>": ['V-B', 'mauve'],
+        \ 's': ['SEL', 'mauve'],    'S': ['S-L', 'mauve'],
+        \ "\<C-s>": ['S-B', 'mauve'],
+        \ 'R': ['REP', 'red'],      'c': ['CMD', 'peach'],
+        \ 't': ['TER', 'teal'],
         \ }
 
   " Catppuccin Mocha colors
   let s:c = {
-        \ 'blue': '#89b4fa', 'teal': '#94e2d5', 'mauve': '#cba6f7', 'red': '#f38ba8',
-        \ 'overlay0': '#6c7086', 'surface1': '#45475a', 'surface0': '#313244',
-        \ 'base': '#1e1e2e', 'mantle': '#181825',
+        \ 'blue': '#89b4fa', 'green': '#a6e3a1', 'teal': '#94e2d5', 'mauve': '#cba6f7', 'red': '#f38ba8',
+        \ 'peach': '#fab387', 'text': '#cdd6f4', 'subtext0': '#a6adc8',
+        \ 'overlay0': '#6c7086', 'surface2': '#585b70', 'mantle': '#181825',
         \ }
 
-  " Powerline separators (needs a Nerd Font)
-  let s:sep = ["", ""]
-
-  " Build the statusline (lightline's default components)
+  " Build the statusline: mode, file, flags | filetype, position
   function! StatusLine() abort
-    let [l:left, l:right] = s:sep
-    " Inactive window: everything on base, separators are invisible
+    " Inactive window: just the file name, dimmed
     if g:statusline_winid != win_getid()
-      return '%#StlInFile#%( %t %)%#StlInSep#' . l:left . '%#StlInMid#%='
-            \ . '%#StlInSep#' . l:right . '%#StlInPct#%( %3p%% %)'
-            \ . '%#StlInSep#' . l:right . '%#StlInPos#%( %3l:%-2v %)'
+      return '%#StlInactive# %t%( %M%)%=%l:%v '
     endif
     let [l:label, l:color] = get(s:modes, mode(), ['', 'blue'])
-    let l:mode = 'StlMode_' . l:color
-    return '%#' . l:mode . '#' . (l:label !=# '' ? ' ' . l:label . ' ' : '')
-          \ . '%{&paste?"|":""}%( %{&paste?"PASTE":""} %)'
-          \ . '%#' . l:mode . 'Sep#' . l:left
-          \ . '%#StlFile#%( %R %)%{&readonly?"|":""}%( %t %)%{&modified||!&modifiable?"|":""}%( %M %)'
-          \ . '%#StlFileSep#' . l:left
-          \ . '%#StlMid#%='
-          \ . '%#StlMidSep#' . l:right . '%#StlMid#%( %{&ff} %)|%( %{&fenc!=#""?&fenc:&enc} %)|%( %{&ft!=#""?&ft:"no ft"} %)'
-          \ . '%#StlPctSep#' . l:right
-          \ . '%#StlPct#%( %3p%% %)'
-          \ . '%#StlPosSep#' . l:right
-          \ . '%#StlPos#%( %3l:%-2v %)'
+    return '%#StlMode_' . l:color . '# ' . l:label . ' '
+          \ . '%#StlFile# %t'
+          \ . '%#StlFlag#%( %M%)%( %R%)'
+          \ . '%#StlInfo#%='
+          \ . '%{&ff} | %{&fenc!=#""?&fenc:&enc}%( | %{&ft}%)  '
+          \ . '%#StlPos#%l:%v '
   endfunction
 
   " Highlight a group with palette colors
-  function! s:Hi(group, fg, bg) abort
-    exe printf('hi %s guifg=%s guibg=%s gui=NONE', a:group, s:c[a:fg], s:c[a:bg])
+  function! s:Hi(group, fg, bg, ...) abort
+    " With termguicolors, terminal Vim reads attributes from cterm=, not gui=
+    let l:attr = a:0 ? a:1 : 'NONE'
+    exe printf('hi %s guifg=%s guibg=%s gui=%s cterm=%s', a:group, s:c[a:fg], s:c[a:bg], l:attr, l:attr)
   endfunction
 
-  " Custom statusline, copy of lightline's catppuccin_mocha theme
+  " Minimal statusline on a single background
   function! s:StatusSetup() abort
     if get(g:, 'colors_name', '') !~# '^catppuccin'
       set statusline& showmode
@@ -234,27 +224,16 @@ if 1
     endif
     set statusline=%!StatusLine()
     set noshowmode
-    " Mode blocks, and their separator blending into the file block
     for l:color in uniq(sort(map(values(s:modes), 'v:val[1]')))
-      call s:Hi('StlMode_' . l:color, 'mantle', l:color)
-      call s:Hi('StlMode_' . l:color . 'Sep', l:color, 'base')
+      call s:Hi('StlMode_' . l:color, 'mantle', l:color, 'bold')
     endfor
-    " Active window: file and position on base, center on surface1, percent on surface0
-    call s:Hi('StlFile',    'blue',     'base')
-    call s:Hi('StlFileSep', 'base',     'surface1')
-    call s:Hi('StlMid',     'blue',     'surface1')
-    call s:Hi('StlMidSep',  'surface1', 'surface1')
-    call s:Hi('StlPctSep',  'surface0', 'surface1')
-    call s:Hi('StlPct',     'blue',     'surface0')
-    call s:Hi('StlPosSep',  'base',     'surface0')
-    call s:Hi('StlPos',     'overlay0', 'base')
-    " Inactive windows
-    call s:Hi('StlInFile',  'blue',     'base')
-    call s:Hi('StlInSep',   'base',     'base')
-    call s:Hi('StlInMid',   'surface1', 'base')
-    call s:Hi('StlInPct',   'overlay0', 'base')
-    call s:Hi('StlInPos',   'surface1', 'base')
+    call s:Hi('StlFile',     'text',     'mantle')
+    call s:Hi('StlFlag',     'peach',    'mantle')
+    call s:Hi('StlInfo',     'overlay0', 'mantle')
+    call s:Hi('StlPos',      'subtext0', 'mantle')
+    call s:Hi('StlInactive', 'surface2', 'mantle')
   endfunction
+
   call s:StatusSetup()
 
   augroup statusline
