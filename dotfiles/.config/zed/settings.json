@@ -46,9 +46,6 @@
   },
 
   "agent_servers": {
-    "mistral-vibe": {
-      "type": "registry"
-    },
     "claude-acp": {
       "default_config_options": {
         "mode": "auto",
