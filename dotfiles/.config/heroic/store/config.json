@@ -63,8 +63,8 @@
 	"window-props": {
 		"x": 22,
 		"y": 19,
-		"width": 1800,
-		"height": 1072,
+		"width": 1760,
+		"height": 1032,
 		"maximized": false
 	},
 	"userInfo": {
@@ -507,6 +507,10 @@
 				"title": "Godzilla Voxel Wars"
 			},
 			{
+				"appName": "1265338731",
+				"title": "Golf With Your Friends"
+			},
+			{
 				"appName": "78847ec04bb348ba83d00a44896b80a3",
 				"title": "Gravity Circuit"
 			},
@@ -919,6 +923,10 @@
 				"title": "Sine Mora EX"
 			},
 			{
+				"appName": "f9b5d1f1a85e4a63acd3a4471cafed29",
+				"title": "SKULL AND BONES™"
+			},
+			{
 				"appName": "dbc90aa36f124c63b3a804ea0ced6af9",
 				"title": "Sky Racket"
 			},
@@ -1125,6 +1133,10 @@
 			{
 				"appName": "Swift",
 				"title": "Vampire: The Masquerade - Swansong"
+			},
+			{
+				"appName": "17979201bdd845f0ab53d1d62d841dbf",
+				"title": "Viewfinder"
 			},
 			{
 				"appName": "857848741a364bf8a838af91aae67700",
