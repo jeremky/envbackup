@@ -35,7 +35,7 @@ silent! set nobackup            " No backup files
 silent! set noswapfile          " No swap files
 
 " History & marks in the config dir
-silent! set viminfofile=~/.config/vim/.viminfo
+silent! set viminfofile=~/.vim/.viminfo
 
 " ─── full Vim only (skipped by vim.tiny) ─────────────────────────────────
 if 1
