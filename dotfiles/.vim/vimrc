@@ -34,11 +34,19 @@ silent! set mouse=              " Mouse off by default
 silent! set nobackup            " No backup files
 silent! set noswapfile          " No swap files
 
-" History & marks in the config dir
-silent! set viminfofile=~/.vim/.viminfo
-
 " ─── full Vim only (skipped by vim.tiny) ─────────────────────────────────
 if 1
+
+  " Config dir: wherever this vimrc lives (~/.vim or ~/.config/vim)
+  let s:vimrc = resolve(expand('<sfile>:p'))
+  let s:vimdir = fnamemodify(s:vimrc, ':t') ==# 'vimrc'
+        \ ? fnamemodify(s:vimrc, ':h') : expand('~/.vim')
+  " Older Vim doesn't add ~/.config/vim to 'runtimepath'
+  if index(map(split(&runtimepath, ','), 'resolve(fnamemodify(expand(v:val), ":p:h"))'), s:vimdir) < 0
+    let &runtimepath = s:vimdir . ',' . &runtimepath . ',' . s:vimdir . '/after'
+  endif
+  " History & marks in the config dir
+  silent! let &viminfofile = s:vimdir . '/.viminfo'
 
   " Syntax & filetypes
   if !exists("g:syntax_on") | syntax enable | endif
@@ -164,9 +172,9 @@ if 1
 
   " ─── theme settings ────────────────────────────────────────────────────
 
-  " Download catppuccin when Vim doesn't ship it
+  " Download catppuccin when Vim doesn't ship it (older than 9.1)
   if empty(globpath(&runtimepath, 'colors/catppuccin.vim')) && executable('curl')
-    let s:theme = expand('~/.vim/colors/catppuccin.vim')
+    let s:theme = s:vimdir . '/colors/catppuccin.vim'
     silent call system('curl -fsSL --connect-timeout 3 --max-time 10 --create-dirs -o '
           \ . shellescape(s:theme)
           \ . ' https://raw.githubusercontent.com/vim/vim/master/runtime/colors/catppuccin.vim')
