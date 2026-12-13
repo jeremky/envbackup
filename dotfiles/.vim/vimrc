@@ -35,10 +35,14 @@ silent! set nobackup            " No backup files
 silent! set noswapfile          " No swap files
 
 " History & marks in the config dir
-silent! set viminfofile=~/.vim/.viminfo
+silent! set viminfofile=~/.config/vim/.viminfo
 
 " ─── full Vim only (skipped by vim.tiny) ─────────────────────────────────
 if 1
+
+  " Syntax & filetypes
+  if !exists("g:syntax_on") | syntax enable | endif
+  filetype plugin indent on
 
   " Display
   silent! set linebreak         " Wrap at word boundaries
@@ -47,6 +51,11 @@ if 1
   silent! set wildmenu          " Command-line completion menu
   silent! set wildoptions=pum   " Vertical completion popup (Vim 8.2.4325+)
   silent! set spelllang=en,fr   " Spell checking languages
+
+  " Completion
+  silent! set autocomplete                        " Popup menu while typing (Vim 9.1+)
+  silent! set completeopt=menuone,noselect,popup  " No auto-insert, preview in popup
+  silent! set complete=.,w,b,u,t                  " Sources: buffers, windows, tags
 
   " Invisible characters (shown with F3)
   let &listchars = "eol:$,space:\u00B7,tab:\u25B8\ ,trail:\u00B7"
@@ -62,6 +71,9 @@ if 1
 
   " Automatic nohlsearch disable
   try | packadd! nohlsearch | catch | endtry
+
+  " Built-in commentary plugin on Vim 9.1+
+  try | packadd! comment | catch | endtry
 
   " ─── functions ─────────────────────────────────────────────────────────
 
@@ -101,33 +113,30 @@ if 1
   " Automatic indentation
   nnoremap <F5> <Cmd>call ReindentFile()<CR>
 
-  " Manage plugins
-  nnoremap <F7> <Cmd>PlugClean<CR>
-  nnoremap <F8> <Cmd>PlugUpdate<CR>
-
   " Switch between panes
   nnoremap <S-Tab> <C-w>w
 
-  " ─── plugins (vim-plug) ────────────────────────────────────────────────
+  " Browse completion items when the menu is open
+  inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
+  inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
 
-  " Download vim-plug if missing
-  if empty(glob('~/.vim/autoload/plug.vim'))
-    silent !curl -fLo ~/.vim/autoload/plug.vim --create-dirs
-          \ https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
-  endif
+  " Auto-close braces, brackets and parentheses
+  inoremap { {}<C-g>U<Left>
+  inoremap [ []<C-g>U<Left>
+  inoremap ( ()<C-g>U<Left>
 
-  call plug#begin('~/.vim/plugged')
+  " Typing the closing char skips over an existing one
+  inoremap <expr> } getline('.')[col('.') - 1] ==# '}' ? "\<C-g>U\<Right>" : '}'
+  inoremap <expr> ] getline('.')[col('.') - 1] ==# ']' ? "\<C-g>U\<Right>" : ']'
+  inoremap <expr> ) getline('.')[col('.') - 1] ==# ')' ? "\<C-g>U\<Right>" : ')'
 
-  " Interface
-  Plug 'catppuccin/vim', { 'as': 'catppuccin' }
-  Plug 'itchyny/lightline.vim'
+  " Backspace inside an empty pair deletes both chars
+  inoremap <expr> <BS> index(['()', '[]', '{}'], strpart(getline('.'), col('.') - 2, 2)) >= 0
+        \ ? "\<BS>\<Del>" : "\<BS>"
 
-  " Editor
-  Plug 'jiangmiao/auto-pairs'
-  Plug 'vim-scripts/VimCompletesMe'
-  Plug 'tpope/vim-commentary'
-
-  call plug#end()
+  " Enter between {} or [] opens an indented block
+  inoremap <expr> <CR> !pumvisible() && index(['{}', '[]'], strpart(getline('.'), col('.') - 2, 2)) >= 0
+        \ ? "\<CR>\<C-o>O" : "\<CR>"
 
   " ─── autocmds ──────────────────────────────────────────────────────────
 
@@ -139,12 +148,6 @@ if 1
           \ if &ft !~# 'commit' && (line("'\"") > 1) && (line("'\"") <= line("$"))
           \ |   exe "silent! normal! g'\"zO"
           \ | endif
-
-    " Install missing plugins at startup, then reload
-    autocmd VimEnter *
-          \ if len(filter(values(g:plugs), '!isdirectory(v:val.dir)'))
-          \|  PlugInstall --sync | source $MYVIMRC
-          \| endif
 
     " No comment continuation on new lines (r, o) or auto-wrapping of comments (c)
     autocmd FileType * setlocal formatoptions-=c formatoptions-=r formatoptions-=o
@@ -159,24 +162,106 @@ if 1
 
   augroup END
 
-  " ─── plugin settings (only once plugins are installed) ─────────────────
+  " ─── theme settings ────────────────────────────────────────────────────
 
-  if isdirectory(expand("~/.vim/plugged"))
+  if !empty(globpath(&runtimepath, 'colors/catppuccin.vim'))
 
     " Theme
     set cursorline
     set termguicolors
     silent! colorscheme catppuccin
-
-    " Statusline
-    let g:lightline = {'colorscheme': 'catppuccin'}
-    let g:lightline.component = {'lineinfo': '%3l:%-2v'}
-    set laststatus=2
-    set noshowmode
-
-    " Auto-pairs
-    let g:AutoPairs = {'(':')', '[':']', '{':'}', '```':'```', '`':'`'}
+    silent! set laststatus=2
 
   endif
+
+  " ─── statusline ────────────────────────────────────────────────────────
+
+  " mode() letter -> [label, color], 3-letter labels so the bar never shifts
+  let s:modes = {
+        \ 'n': ['NOR', 'blue'],     'i': ['INS', 'green'],
+        \ 'v': ['VIS', 'mauve'],    'V': ['V-L', 'mauve'],
+        \ "\<C-v>": ['V-B', 'mauve'],
+        \ 's': ['SEL', 'mauve'],    'S': ['S-L', 'mauve'],
+        \ "\<C-s>": ['S-B', 'mauve'],
+        \ 'R': ['REP', 'red'],      'c': ['CMD', 'peach'],
+        \ 't': ['TER', 'teal'],
+        \ }
+
+  " Catppuccin Mocha colors
+  let s:c = {
+        \ 'blue': '#89b4fa', 'green': '#a6e3a1', 'teal': '#94e2d5', 'mauve': '#cba6f7', 'red': '#f38ba8',
+        \ 'peach': '#fab387', 'text': '#cdd6f4', 'subtext0': '#a6adc8',
+        \ 'overlay0': '#6c7086', 'surface2': '#585b70', 'mantle': '#181825',
+        \ }
+
+  " Flags of the drawn window's buffer, each preceded by a separator;
+  " optional [modified, readonly] highlights put before each flag
+  function! s:Flags(sep, ...) abort
+    let l:buf = winbufnr(g:statusline_winid)
+    let l:hl = a:0 ? a:1 : ['', '']
+    let l:mod = (getbufvar(l:buf, '&modified') ? '+' : '')
+          \ . (getbufvar(l:buf, '&modifiable') ? '' : '-')
+    let l:ro = getbufvar(l:buf, '&readonly') ? 'RO' : ''
+    let l:out = ''
+    for [l:flag, l:group] in [[l:mod, l:hl[0]], [l:ro, l:hl[1]]]
+      if !empty(l:flag)
+        let l:out .= a:sep . l:group . l:flag
+      endif
+    endfor
+    return l:out
+  endfunction
+
+  " Build the statusline: mode, file, flags | filetype, position
+  function! StatusLine() abort
+    " Inactive window: just the file name, dimmed
+    if g:statusline_winid != win_getid()
+      return '%#StlInactive# %t' . s:Flags(' | ') . '%=%l:%v '
+    endif
+    let [l:label, l:color] = get(s:modes, mode(), ['', 'blue'])
+    return '%#StlMode_' . l:color . '# ' . l:label . ' '
+          \ . '%#StlFile# %t'
+          \ . s:Flags(' %#StlInfo#| ', ['%#StlFlag#', '%#StlFlagRO#'])
+          \ . '%#StlInfo#%='
+          \ . '%{&ff} | %{&fenc!=#""?&fenc:&enc}%( | %{&ft}%)  '
+          \ . '%#StlPos#%l:%v '
+  endfunction
+
+  " Highlight a group with palette colors
+  function! s:Hi(group, fg, bg, ...) abort
+    " With termguicolors, terminal Vim reads attributes from cterm=, not gui=
+    let l:attr = a:0 ? a:1 : 'NONE'
+    exe printf('hi %s guifg=%s guibg=%s gui=%s cterm=%s', a:group, s:c[a:fg], s:c[a:bg], l:attr, l:attr)
+  endfunction
+
+  " Minimal statusline on a single background
+  function! s:StatusSetup() abort
+    if get(g:, 'colors_name', '') !~# '^catppuccin'
+      set statusline& showmode
+      return
+    endif
+    set statusline=%!StatusLine()
+    set noshowmode
+    for l:color in uniq(sort(map(values(s:modes), 'v:val[1]')))
+      call s:Hi('StlMode_' . l:color, 'mantle', l:color, 'bold')
+    endfor
+    call s:Hi('StlFile',     'subtext0', 'mantle')
+    call s:Hi('StlFlag',     'peach',    'mantle')
+    call s:Hi('StlFlagRO',   'red',      'mantle')
+    call s:Hi('StlInfo',     'overlay0', 'mantle')
+    call s:Hi('StlPos',      'subtext0', 'mantle')
+    call s:Hi('StlInactive', 'surface2', 'mantle')
+  endfunction
+
+  call s:StatusSetup()
+
+  augroup statusline
+    autocmd!
+    " Re-check after a colorscheme change
+    autocmd ColorScheme * call s:StatusSetup()
+    " Refresh mode label immediately (Vim 8.2.3430+)
+    if exists('##ModeChanged')
+      autocmd ModeChanged * redrawstatus
+    endif
+  augroup END
 
 endif
