@@ -164,6 +164,15 @@ if 1
 
   " ─── theme settings ────────────────────────────────────────────────────
 
+  " Download catppuccin when Vim doesn't ship it
+  if empty(globpath(&runtimepath, 'colors/catppuccin.vim')) && executable('curl')
+    let s:theme = expand('~/.vim/colors/catppuccin.vim')
+    silent call system('curl -fsSL --connect-timeout 3 --max-time 10 --create-dirs -o '
+          \ . shellescape(s:theme)
+          \ . ' https://raw.githubusercontent.com/vim/vim/master/runtime/colors/catppuccin.vim')
+    if v:shell_error | silent! call delete(s:theme) | endif
+  endif
+
   if !empty(globpath(&runtimepath, 'colors/catppuccin.vim'))
 
     " Theme
