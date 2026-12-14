@@ -68,11 +68,6 @@ if command -v apt &>/dev/null; then
   alias upgrade='sudo apt update && sudo apt full-upgrade && sudo apt -y autoremove'
 fi
 
-# btop: better top
-if command -v btop &>/dev/null; then
-  alias top='btop'
-fi
-
 # colordiff : diff with color
 if command -v colordiff &>/dev/null; then
   alias diff='colordiff'
