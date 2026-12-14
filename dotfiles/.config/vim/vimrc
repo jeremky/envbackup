@@ -205,31 +205,23 @@ if 1
         \ 'overlay0': '#6c7086', 'surface2': '#585b70', 'mantle': '#181825',
         \ }
 
-  " Flags of the drawn window's buffer, each preceded by a separator
-  function! s:Flags(sep, ...) abort
+  " Modified flag of the drawn window's buffer, preceded by a space
+  function! s:Modified(...) abort
     let l:buf = winbufnr(g:statusline_winid)
-    let l:hl = a:0 ? a:1 : ['', '']
     let l:mod = (getbufvar(l:buf, '&modified') ? '+' : '')
           \ . (getbufvar(l:buf, '&modifiable') ? '' : '-')
-    let l:ro = getbufvar(l:buf, '&readonly') ? 'RO' : ''
-    let l:out = ''
-    for [l:flag, l:group] in [[l:mod, l:hl[0]], [l:ro, l:hl[1]]]
-      if !empty(l:flag)
-        let l:out .= a:sep . l:group . l:flag
-      endif
-    endfor
-    return l:out
+    return empty(l:mod) ? '' : ' ' . (a:0 ? a:1 : '') . l:mod
   endfunction
 
-  " Build the statusline: mode, file, flags | filetype, position
+  " Build the statusline: mode, file, modified | filetype, position
   function! StatusLine() abort
     if g:statusline_winid != win_getid()
-      return '%#StlInactive# %t' . s:Flags(' | ') . '%=%l:%v '
+      return '%#StlInactive# %t' . s:Modified() . '%=%l:%v '
     endif
     let [l:label, l:color] = get(s:modes, mode(), ['', 'blue'])
     return '%#StlMode_' . l:color . '# ' . l:label . ' '
           \ . '%#StlFile# %t'
-          \ . s:Flags(' %#StlInfo#| ', ['%#StlFlag#', '%#StlFlagRO#'])
+          \ . s:Modified('%#StlFlag#')
           \ . '%#StlInfo#%='
           \ . '%{&ff} | %{&fenc!=#""?&fenc:&enc}%( | %{&ft}%)  '
           \ . '%#StlPos#%l:%v '
@@ -254,7 +246,6 @@ if 1
     endfor
     call s:Hi('StlFile',     'subtext0', 'mantle')
     call s:Hi('StlFlag',     'peach',    'mantle')
-    call s:Hi('StlFlagRO',   'red',      'mantle')
     call s:Hi('StlInfo',     'overlay0', 'mantle')
     call s:Hi('StlPos',      'subtext0', 'mantle')
     call s:Hi('StlInactive', 'surface2', 'mantle')
