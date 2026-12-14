@@ -46,7 +46,7 @@ if 1
   silent! set breakindent       " Wrapped lines keep indentation
   silent! set background=dark   " Dark terminal
   silent! set wildmenu          " Command-line completion menu
-  silent! set wildoptions=pum   " Vertical completion popup (Vim 8.2.4325+)
+  silent! set wildoptions=pum   " Vertical completion popup
   silent! set spelllang=en,fr   " Spell checking languages
 
   " Completion
