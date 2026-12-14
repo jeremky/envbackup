@@ -200,13 +200,13 @@ if 1
 
   " mode() letter -> [label, color]
   let s:modes = {
-        \ 'n': ['NOR', 'blue'],     'i': ['INS', 'green'],
+        \ 'n': ['NOR', 'blue'],     'i': ['INS', 'teal'],
         \ 'v': ['VIS', 'mauve'],    'V': ['V-L', 'mauve'],
         \ "\<C-v>": ['V-B', 'mauve'],
         \ 's': ['SEL', 'mauve'],    'S': ['S-L', 'mauve'],
         \ "\<C-s>": ['S-B', 'mauve'],
         \ 'R': ['REP', 'red'],      'c': ['CMD', 'peach'],
-        \ 't': ['TER', 'teal'],
+        \ 't': ['TER', 'green'],
         \ }
 
   " Catppuccin Mocha colors
