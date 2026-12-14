@@ -32,7 +32,7 @@ silent! set ttimeout            " Time out on key codes
 silent! set ttimeoutlen=50      " No noticeable Esc delay
 silent! set mouse=              " Mouse off by default
 silent! set nobackup            " No backup files
-silent! set noswapfile          " No swap files
+silent! set noswapfile          " No swap files (vim.tiny, see below)
 
 " ─── full Vim only (skipped by vim.tiny) ─────────────────────────────────
 if 1
@@ -45,8 +45,12 @@ if 1
   if index(map(split(&runtimepath, ','), 'resolve(fnamemodify(expand(v:val), ":p:h"))'), s:vimdir) < 0
     let &runtimepath = s:vimdir . ',' . &runtimepath . ',' . s:vimdir . '/after'
   endif
-  " History & marks in the config dir
+  " History, marks, spell files & swap files in the config dir
+  silent! call mkdir(s:vimdir . '/spell', 'p')
+  silent! call mkdir(s:vimdir . '/swap', 'p', 0700)
   silent! let &viminfofile = s:vimdir . '/.viminfo'
+  let &directory = s:vimdir . '/swap//'
+  set swapfile                  " Crash recovery (lost SSH session)
 
   " Syntax & filetypes
   if !exists("g:syntax_on") | syntax enable | endif
@@ -181,7 +185,8 @@ if 1
     if v:shell_error | silent! call delete(s:theme) | endif
   endif
 
-  if !empty(globpath(&runtimepath, 'colors/catppuccin.vim'))
+  " Not on the Linux console (TTY): no true colors there
+  if $TERM !=# 'linux' && !empty(globpath(&runtimepath, 'colors/catppuccin.vim'))
 
     " Theme
     set cursorline
