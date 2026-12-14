@@ -32,26 +32,21 @@ silent! set ttimeout            " Time out on key codes
 silent! set ttimeoutlen=50      " No noticeable Esc delay
 silent! set mouse=              " Mouse off by default
 silent! set nobackup            " No backup files
-silent! set noswapfile          " No swap files for vim.tiny
-
-" History & marks in the config dir
-silent! set viminfofile=~/.vim/.viminfo
+silent! set swapfile            " Crash recovery
 
 " ─── full Vim only (skipped by vim.tiny) ─────────────────────────────────
 if 1
-
-  " Swap files in the config dir
-  silent! call mkdir(expand('~/.vim/swap'), 'p', 0700)  " Vim never creates 'directory'
-  set directory=~/.vim/swap//
-  set swapfile                  " Crash recovery (lost SSH session)
 
   " Display
   silent! set linebreak         " Wrap at word boundaries
   silent! set breakindent       " Wrapped lines keep indentation
   silent! set background=dark   " Dark terminal
   silent! set wildmenu          " Command-line completion menu
-  silent! set wildoptions=pum   " Vertical completion popup (Vim 8.2.4325+)
+  silent! set wildoptions=pum   " Vertical completion popup
   silent! set spelllang=en,fr   " Spell checking languages
+
+  " History & marks in the config dir
+  silent! set viminfofile=~/.vim/.viminfo
 
   " Invisible characters (shown with F3)
   let &listchars = "eol:$,space:\u00B7,tab:\u25B8\ ,trail:\u00B7"
@@ -153,9 +148,6 @@ if 1
 
     " No comment continuation on new lines (r, o) or auto-wrapping of comments (c)
     autocmd FileType * setlocal formatoptions-=c formatoptions-=r formatoptions-=o
-
-    " syntax color for .lpl files
-    autocmd BufRead,BufNewFile *.lpl setfiletype json
 
     " Use shfmt for = on shell scripts
     if executable('shfmt')
