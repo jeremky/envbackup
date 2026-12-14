@@ -46,8 +46,8 @@ if 1
     let &runtimepath = s:vimdir . ',' . &runtimepath . ',' . s:vimdir . '/after'
   endif
   " History, marks, spell files & swap files in the config dir
-  silent! call mkdir(s:vimdir . '/spell', 'p')
-  silent! call mkdir(s:vimdir . '/swap', 'p', 0700)
+  silent! call mkdir(s:vimdir . '/spell', 'p')  " Else some Vims fall back to ~/.vim/spell
+  silent! call mkdir(s:vimdir . '/swap', 'p', 0700)  " Vim never creates 'directory'
   silent! let &viminfofile = s:vimdir . '/.viminfo'
   let &directory = s:vimdir . '/swap//'
   set swapfile                  " Crash recovery (lost SSH session)
