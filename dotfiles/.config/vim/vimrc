@@ -32,25 +32,10 @@ silent! set ttimeout            " Time out on key codes
 silent! set ttimeoutlen=50      " No noticeable Esc delay
 silent! set mouse=              " Mouse off by default
 silent! set nobackup            " No backup files
-silent! set noswapfile          " No swap files for vim.tiny
+silent! set swapfile            " Crash recovery
 
 " ─── full Vim only (skipped by vim.tiny) ─────────────────────────────────
 if 1
-
-  " Config dir: wherever this vimrc lives (~/.vim or ~/.config/vim)
-  let s:vimrc = resolve(expand('<sfile>:p'))
-  let s:vimdir = fnamemodify(s:vimrc, ':t') ==# 'vimrc'
-        \ ? fnamemodify(s:vimrc, ':h') : expand('~/.vim')
-  " Older Vim doesn't add ~/.config/vim to 'runtimepath'
-  if index(map(split(&runtimepath, ','), 'resolve(fnamemodify(expand(v:val), ":p:h"))'), s:vimdir) < 0
-    let &runtimepath = s:vimdir . ',' . &runtimepath . ',' . s:vimdir . '/after'
-  endif
-  " History, marks, spell files & swap files in the config dir
-  silent! call mkdir(s:vimdir . '/spell', 'p')  " Else some Vims fall back to ~/.vim/spell
-  silent! call mkdir(s:vimdir . '/swap', 'p', 0700)  " Vim never creates 'directory'
-  silent! let &viminfofile = s:vimdir . '/.viminfo'
-  let &directory = s:vimdir . '/swap//'
-  set swapfile                  " Crash recovery (lost SSH session)
 
   " Syntax & filetypes
   if !exists("g:syntax_on") | syntax enable | endif
@@ -68,6 +53,9 @@ if 1
   silent! set autocomplete                        " Popup menu while typing (Vim 9.1+)
   silent! set completeopt=menuone,noselect,popup  " No auto-insert, preview in popup
   silent! set complete=.,w,b,u,t                  " Sources: buffers, windows, tags
+
+  " History & marks
+  silent! let &viminfofile = fnamemodify(resolve(expand('<sfile>:p')), ':h') . '/.viminfo'
 
   " Invisible characters (shown with F3)
   let &listchars = "eol:$,space:\u00B7,tab:\u25B8\ ,trail:\u00B7"
@@ -178,7 +166,8 @@ if 1
 
   " Download catppuccin when Vim doesn't ship it
   if empty(globpath(&runtimepath, 'colors/catppuccin.vim')) && executable('curl')
-    let s:theme = s:vimdir . '/colors/catppuccin.vim'
+    " First 'runtimepath' entry: ~/.vim or ~/.config/vim
+    let s:theme = expand(split(&runtimepath, ',')[0]) . '/colors/catppuccin.vim'
     silent call system('curl -fsSL --connect-timeout 3 --max-time 10 --create-dirs -o '
           \ . shellescape(s:theme)
           \ . ' https://raw.githubusercontent.com/vim/vim/master/runtime/colors/catppuccin.vim')
