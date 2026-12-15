@@ -21,14 +21,18 @@ HISTFILE="$HOME/.local/share/zsh/history"
 [[ -d ${HISTFILE:h} ]] || mkdir -p "${HISTFILE:h}"
 
 # prompt
-sky='#89dceb' red='#f38ba8' blue='#89b4fa'
+sky='#89dceb' red='#f38ba8' blue='#89b4fa' maroon='#eba0ac'
 sapphire='#74c7ec' grey='#7f849c' mauve='#cba6f7'
 if [[ "$OSTYPE" == darwin* ]]; then
   PROMPT="%B%(?.%F{$sky}.%F{$red})❱ %F{$blue}%~ $ %f%b"
 else
-  PROMPT="%F{$sapphire}%n%F{$grey}@%F{$mauve}%m %F{$grey}%~ %F{$sapphire}%(!.#.$) %f"
+  if [[ "$EUID" -eq 0 ]]; then 
+    PROMPT="%F{$maroon}%n%F{$grey}@%F{$mauve}%m %F{$grey}%~ %F{$maroon}%(!.#.$) %f"
+  else
+    PROMPT="%F{$sapphire}%n%F{$grey}@%F{$mauve}%m %F{$grey}%~ %F{$sapphire}%(!.#.$) %f"
+  fi
 fi
-unset sky red blue sapphire grey mauve
+unset marroon sky red blue sapphire grey mauve
 
 # terminal title
 preexec() { print -Pn "\e]0;${1%% *}\a" }
