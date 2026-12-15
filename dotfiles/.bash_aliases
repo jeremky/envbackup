@@ -136,7 +136,7 @@ fi
 
 # vim.tiny: simplified vim
 if command -v vim.tiny &>/dev/null; then
-  alias v='vim.tiny -O'
+  alias vt='vim.tiny -O'
 fi
 
 # zoxide: enhanced cd
