@@ -20,7 +20,6 @@ silent! set smartcase           " ...unless an uppercase letter is typed
 silent! set ruler               " Show cursor position
 silent! set showcmd             " Show pending command
 silent! set showmatch           " Flash matching bracket
-silent! set laststatus=2        " Show the status line
 
 " Buffers & navigation
 silent! set hidden              " Allow hidden modified buffers
@@ -52,6 +51,7 @@ if 1
   " Display
   silent! set linebreak         " Wrap at word boundaries
   silent! set breakindent       " Wrapped lines keep indentation
+  silent! set laststatus=2      " Show the status line
   silent! set background=dark   " Dark terminal
 
   " Completion
