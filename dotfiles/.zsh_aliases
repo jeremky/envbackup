@@ -30,6 +30,9 @@ alias vi='vim -O'                                        # vim with multiple fil
 alias halt='sudo shutdown -h now'                        # System shutdown
 alias reboot='sudo reboot'                               # Reboot
 
+# sudo
+[[ "$EUID" -ne 0 ]] && alias root='sudo -s'
+
 # ─── optional applications ───────────────────────────────────────────────
 
 # btop: enhanced top
