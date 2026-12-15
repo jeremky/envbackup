@@ -58,8 +58,8 @@ if 1
   silent! set completeopt=menuone,noselect,popup  " No auto-insert, preview in popup
   silent! set complete=.,w,b,u,t                  " Sources: buffers, windows, tags
 
-  " History & marks
-  silent! let &viminfofile = fnamemodify(resolve(expand('<sfile>:p')), ':h') . '/.viminfo'
+  " History & marks in the config dir
+  silent! set viminfofile=~/.local/share/vim/viminfo
 
   " Invisible characters (shown with F3)
   let &listchars = "eol:$,space:\u00B7,tab:\u25B8\ ,trail:\u00B7"
