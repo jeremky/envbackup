@@ -28,9 +28,12 @@ silent! set splitbelow          " Horizontal splits go below
 silent! set splitright          " Vertical splits go right
 
 " Misc
-silent! set ttimeout            " Time out on key codes
+silent! set spelllang=en,fr     " Spell checking languages
 silent! set ttimeoutlen=50      " No noticeable Esc delay
+silent! set ttimeout            " Time out on key codes
 silent! set mouse=              " Mouse off by default
+
+" Backup
 silent! set nobackup            " No backup files
 silent! set swapfile            " Crash recovery
 
@@ -45,9 +48,10 @@ if 1
   silent! set linebreak         " Wrap at word boundaries
   silent! set breakindent       " Wrapped lines keep indentation
   silent! set background=dark   " Dark terminal
+
+  " Menu
   silent! set wildmenu          " Command-line completion menu
   silent! set wildoptions=pum   " Vertical completion popup
-  silent! set spelllang=en,fr   " Spell checking languages
 
   " Completion
   silent! set autocomplete                        " Popup menu while typing (Vim 9.1+)
@@ -179,8 +183,8 @@ if 1
     " Theme
     set cursorline
     set termguicolors
-    silent! colorscheme catppuccin
-    silent! set laststatus=2
+    set laststatus=2
+    colorscheme catppuccin
 
   endif
 
