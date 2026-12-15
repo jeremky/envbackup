@@ -164,9 +164,8 @@ if 1
 
   " ─── theme settings ────────────────────────────────────────────────────
 
-  " Download catppuccin when Vim doesn't ship it
+  " Download catppuccin in runtimepath when Vim doesn't ship it
   if empty(globpath(&runtimepath, 'colors/catppuccin.vim')) && executable('curl')
-    " First 'runtimepath' entry: ~/.vim or ~/.config/vim
     let s:theme = expand(split(&runtimepath, ',')[0]) . '/colors/catppuccin.vim'
     silent call system('curl -fsSL --connect-timeout 3 --max-time 10 --create-dirs -o '
           \ . shellescape(s:theme)
