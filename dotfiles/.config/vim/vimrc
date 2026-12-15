@@ -27,6 +27,10 @@ silent! set scrolloff=8         " Context lines around cursor
 silent! set splitbelow          " Horizontal splits go below
 silent! set splitright          " Vertical splits go right
 
+" Menu
+silent! set wildmenu            " Command-line completion menu
+silent! set wildoptions=pum     " Vertical completion popup
+
 " Misc
 silent! set spelllang=en,fr     " Spell checking languages
 silent! set ttimeoutlen=50      " No noticeable Esc delay
@@ -48,10 +52,6 @@ if 1
   silent! set linebreak         " Wrap at word boundaries
   silent! set breakindent       " Wrapped lines keep indentation
   silent! set background=dark   " Dark terminal
-
-  " Menu
-  silent! set wildmenu          " Command-line completion menu
-  silent! set wildoptions=pum   " Vertical completion popup
 
   " Completion
   silent! set autocomplete                        " Popup menu while typing (Vim 9.1+)
