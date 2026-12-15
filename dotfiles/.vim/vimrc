@@ -1,7 +1,7 @@
 " ─── vimrc ───────────────────────────────────────────────────────────────
 
 " Started as 'vi', the system vimrc forces 'compatible'
-if &compatible | set nocompatible | endif
+set nocompatible
 
 " Indentation & tabs
 silent! set autoindent          " Keep indentation on new line
@@ -20,6 +20,8 @@ silent! set smartcase           " ...unless an uppercase letter is typed
 silent! set ruler               " Show cursor position
 silent! set showcmd             " Show pending command
 silent! set showmatch           " Flash matching bracket
+silent! set laststatus=2        " Show the status line
+silent! set wildmenu            " Command-line completion menu
 
 " Buffers & navigation
 silent! set hidden              " Allow hidden modified buffers
@@ -28,9 +30,13 @@ silent! set splitbelow          " Horizontal splits go below
 silent! set splitright          " Vertical splits go right
 
 " Misc
-silent! set ttimeout            " Time out on key codes
+silent! set nomodeline          " Ignore option lines in files
+silent! set spelllang=en,fr     " Spell checking languages
 silent! set ttimeoutlen=50      " No noticeable Esc delay
+silent! set ttimeout            " Time out on key codes
 silent! set mouse=              " Mouse off by default
+
+" Backup
 silent! set nobackup            " No backup files
 silent! set swapfile            " Crash recovery
 
@@ -40,10 +46,8 @@ if 1
   " Display
   silent! set linebreak         " Wrap at word boundaries
   silent! set breakindent       " Wrapped lines keep indentation
-  silent! set background=dark   " Dark terminal
-  silent! set wildmenu          " Command-line completion menu
   silent! set wildoptions=pum   " Vertical completion popup
-  silent! set spelllang=en,fr   " Spell checking languages
+  silent! set background=dark   " Dark terminal
 
   " History & marks in the config dir
   silent! set viminfofile=~/.vim/.viminfo
@@ -170,7 +174,6 @@ if 1
     " Statusline
     let g:lightline = {'colorscheme': 'catppuccin'}
     let g:lightline.component = {'lineinfo': '%3l:%-2v'}
-    set laststatus=2
     set noshowmode
 
     " Auto-pairs
