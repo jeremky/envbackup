@@ -21,7 +21,7 @@ silent! set ruler               " Show cursor position
 silent! set showcmd             " Show pending command
 silent! set showmatch           " Flash matching bracket
 silent! set laststatus=2        " Show the status line
-silent! set wildoptions=pum     " Vertical completion popup
+silent! set wildmenu            " Command-line completion menu
 
 " Buffers & navigation
 silent! set hidden              " Allow hidden modified buffers
