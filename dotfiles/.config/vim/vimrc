@@ -21,16 +21,13 @@ silent! set ruler               " Show cursor position
 silent! set showcmd             " Show pending command
 silent! set showmatch           " Flash matching bracket
 silent! set laststatus=2        " Show the status line
+silent! set wildoptions=pum     " Vertical completion popup
 
 " Buffers & navigation
 silent! set hidden              " Allow hidden modified buffers
 silent! set scrolloff=8         " Context lines around cursor
 silent! set splitbelow          " Horizontal splits go below
 silent! set splitright          " Vertical splits go right
-
-" Menu
-silent! set wildmenu            " Command-line completion menu
-silent! set wildoptions=pum     " Vertical completion popup
 
 " Misc
 silent! set nomodeline          " Ignore option lines in files
@@ -53,6 +50,7 @@ if 1
   " Display
   silent! set linebreak         " Wrap at word boundaries
   silent! set breakindent       " Wrapped lines keep indentation
+  silent! set wildoptions=pum   " Vertical completion popup
   silent! set background=dark   " Dark terminal
 
   " Completion
