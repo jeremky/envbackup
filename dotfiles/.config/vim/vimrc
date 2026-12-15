@@ -1,7 +1,7 @@
 " ─── vimrc ───────────────────────────────────────────────────────────────
 
 " Started as 'vi', the system vimrc forces 'compatible'
-if &compatible | set nocompatible | endif
+set nocompatible
 
 " Indentation & tabs
 silent! set autoindent          " Keep indentation on new line
@@ -20,6 +20,7 @@ silent! set smartcase           " ...unless an uppercase letter is typed
 silent! set ruler               " Show cursor position
 silent! set showcmd             " Show pending command
 silent! set showmatch           " Flash matching bracket
+silent! set laststatus=2        " Show the status line
 
 " Buffers & navigation
 silent! set hidden              " Allow hidden modified buffers
@@ -32,6 +33,7 @@ silent! set wildmenu            " Command-line completion menu
 silent! set wildoptions=pum     " Vertical completion popup
 
 " Misc
+silent! set nomodeline          " Ignore option lines in files
 silent! set spelllang=en,fr     " Spell checking languages
 silent! set ttimeoutlen=50      " No noticeable Esc delay
 silent! set ttimeout            " Time out on key codes
@@ -51,7 +53,6 @@ if 1
   " Display
   silent! set linebreak         " Wrap at word boundaries
   silent! set breakindent       " Wrapped lines keep indentation
-  silent! set laststatus=2      " Show the status line
   silent! set background=dark   " Dark terminal
 
   " Completion
