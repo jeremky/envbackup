@@ -36,10 +36,6 @@ silent! set ttimeoutlen=50      " No noticeable Esc delay
 silent! set ttimeout            " Time out on key codes
 silent! set mouse=              " Mouse off by default
 
-" Backup
-silent! set nobackup            " No backup files
-silent! set swapfile            " Crash recovery
-
 " ─── full Vim only (skipped by vim.tiny) ─────────────────────────────────
 if 1
 
@@ -54,7 +50,6 @@ if 1
   silent! set background=dark   " Dark terminal
 
   " Completion
-  silent! set autocomplete                        " Popup menu while typing (Vim 9.1+)
   silent! set completeopt=menuone,noselect,popup  " No auto-insert, preview in popup
   silent! set complete=.,w,b,u,t                  " Sources: buffers, windows, tags
 
@@ -78,10 +73,11 @@ if 1
 
   " ─── functions ─────────────────────────────────────────────────────────
 
-  " Toggle line numbers and mouse
+  " Toggle line numbers, mouse and autocomplete
   function! ModeIDE()
     let l:on = empty(&mouse)
     let &mouse = l:on ? 'a' : ''
+    silent! let &autocomplete = l:on
     let &g:number = l:on
     for l:w in getwininfo()
       call setwinvar(l:w.winid, '&number', l:on)
@@ -204,23 +200,14 @@ if 1
         \ 'overlay0': '#6c7086', 'surface2': '#585b70', 'mantle': '#181825',
         \ }
 
-  " Modified flag of the drawn window's buffer, preceded by a space
-  function! s:Modified(...) abort
-    let l:buf = winbufnr(g:statusline_winid)
-    let l:mod = (getbufvar(l:buf, '&modified') ? '+' : '')
-          \ . (getbufvar(l:buf, '&modifiable') ? '' : '-')
-    return empty(l:mod) ? '' : ' ' . (a:0 ? a:1 : '') . l:mod
-  endfunction
-
   " Build the statusline: mode, file, modified | filetype, position
   function! StatusLine() abort
     if g:statusline_winid != win_getid()
-      return '%#StlInactive# %t' . s:Modified() . '%=%l:%v '
+      return '%#StlInactive# %t%( %m%r%)%=%l:%v '
     endif
     let [l:label, l:color] = get(s:modes, mode(), ['', 'blue'])
     return '%#StlMode_' . l:color . '# ' . l:label . ' '
-          \ . '%#StlFile# %t'
-          \ . s:Modified('%#StlFlag#')
+          \ . '%#StlFile# %t%( %#StlFlag#%m%#StlRO#%r%)'
           \ . '%#StlInfo#%='
           \ . '%{&ff} | %{&fenc!=#""?&fenc:&enc}%( | %{&ft}%)  '
           \ . '%#StlPos#%l:%v '
@@ -245,6 +232,7 @@ if 1
     endfor
     call s:Hi('StlFile',     'subtext0', 'mantle')
     call s:Hi('StlFlag',     'peach',    'mantle')
+    call s:Hi('StlRO',       'red',      'mantle')
     call s:Hi('StlInfo',     'overlay0', 'mantle')
     call s:Hi('StlPos',      'subtext0', 'mantle')
     call s:Hi('StlInactive', 'surface2', 'mantle')
