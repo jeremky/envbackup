@@ -162,7 +162,7 @@ if 1
   if isdirectory(expand("~/.vim/plugged"))
 
     " Theme (no true colors on the Linux console)
-    if $TERM !=# 'linux'
+    if &t_Co >= 256
       set cursorline
       set termguicolors
       silent! colorscheme catppuccin
