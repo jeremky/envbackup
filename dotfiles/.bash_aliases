@@ -40,6 +40,7 @@ alias lr='ls -lLhR'                                          # Recursive list
 alias lra='ls -lhRA'                                         # Recursive list including hidden files
 alias lrt='ls -lLhrt'                                        # List by date
 alias lrta='ls -lLhrtA'                                      # List by date including hidden files
+alias dus='du -sh * | sort -hr'                              # Sort by size
 alias grep='grep -i --color=auto'                            # Case-insensitive grep
 alias zgrep='zgrep -i --color=auto'                          # Grep in compressed files
 alias psp='ps -eaf | grep -v grep | grep'                    # Search for a process
