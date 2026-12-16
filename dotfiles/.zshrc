@@ -35,8 +35,9 @@ fi
 unset marroon sky red blue sapphire grey mauve
 
 # terminal title
-preexec() { print -Pn "\e]0;${1%% *}\a" }
-precmd()  { print -Pn "\e]0;%~\a" }
+[[ -n $SSH_CONNECTION ]] && _title_host='%n@%m: '
+preexec() { print -n "\e]0;${(%)_title_host}${1%% *}\a" }
+precmd()  { print -Pn "\e]0;${_title_host}%~\a" }
 
 # autosuggestions
 f=${HOMEBREW_PREFIX:-/usr}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
