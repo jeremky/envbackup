@@ -78,11 +78,6 @@ if command -v dnf &>/dev/null; then
   alias upgrade='sudo dnf -y upgrade && sudo dnf -y autoremove'
 fi
 
-# duf: enhanced df
-if command -v duf &>/dev/null; then
-  alias duf='duf -hide special --hide-mp /boot'
-fi
-
 # dust: enhanced du
 if command -v dust &>/dev/null; then
   alias dus='dust -rb'
@@ -157,9 +152,6 @@ diskbench() {
   dd if=/dev/zero of=testfile bs=64M count=16 oflag=direct status=progress
   rm testfile
 }
-
-# md5: MD5 hash of a string
-md5() { printf '%s' "$1" | md5sum | cut -d' ' -f1; }
 
 # tarc/tarx: create/extract tar.gz archives
 tarc() { for file in "$@"; do tar czvf "${file%/}.tar.gz" "$file"; done; }
