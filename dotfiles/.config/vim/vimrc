@@ -175,7 +175,7 @@ if 1
   endif
 
   " No true colors on the Linux console
-  if $TERM !=# 'linux' && !empty(globpath(&runtimepath, 'colors/catppuccin.vim'))
+  if &t_Co >= 256 && !empty(globpath(&runtimepath, 'colors/catppuccin.vim'))
 
     " Theme
     set cursorline
