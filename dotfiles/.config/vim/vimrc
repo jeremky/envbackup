@@ -170,14 +170,11 @@ if 1
     if v:shell_error | silent! call delete(s:theme) | endif
   endif
 
-  " No true colors on the Linux console
+  " Apply catppuccin on 256-color terminals
   if &t_Co >= 256 && !empty(globpath(&runtimepath, 'colors/catppuccin.vim'))
-
-    " Theme
     set cursorline
     set termguicolors
     colorscheme catppuccin
-
   endif
 
   " ─── statusline ────────────────────────────────────────────────────────
