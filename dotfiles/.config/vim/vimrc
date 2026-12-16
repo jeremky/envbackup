@@ -20,7 +20,6 @@ silent! set smartcase           " ...unless an uppercase letter is typed
 silent! set ruler               " Show cursor position
 silent! set showcmd             " Show pending command
 silent! set showmatch           " Flash matching bracket
-silent! set laststatus=2        " Show the status line
 silent! set wildmenu            " Command-line completion menu
 
 " Buffers & navigation
@@ -173,6 +172,7 @@ if 1
   " Apply catppuccin on 256-color terminals
   if &t_Co >= 256 && !empty(globpath(&runtimepath, 'colors/catppuccin.vim'))
     set cursorline
+    set laststatus=2
     set termguicolors
     colorscheme catppuccin
   endif
