@@ -45,7 +45,7 @@ alias zgrep='zgrep -i --color=auto'                          # Grep in compresse
 alias psp='ps -eaf | grep -v grep | grep'                    # Search for a process
 alias pst='ps -o pid,etime,cmd -C'                           # Show time details for a process
 alias iostat='iostat -m --human'                             # Human-readable iostat
-alias ifc='ip -br -c addr | grep -vw lo'                     # IP addresses (ifconfig is deprecated)
+alias ifc='ip -br -c addr | grep -v lo'                      # IP addresses (ifconfig is deprecated)
 alias ssp='ss -tunlH | grep'                                 # Search for a port (ssp <port>)
 alias pubip='curl -s -4 https://ipecho.net/plain ; echo'     # Public IP
 alias df='df -h -x tmpfs -x devtmpfs -x overlay -x efivarfs' # df without irrelevant mounts
