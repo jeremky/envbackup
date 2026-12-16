@@ -30,7 +30,6 @@ silent! set splitbelow          " Horizontal splits go below
 silent! set splitright          " Vertical splits go right
 
 " Misc
-silent! set nomodeline          " Ignore option lines in files
 silent! set spelllang=en,fr     " Spell checking languages
 silent! set ttimeoutlen=50      " No noticeable Esc delay
 silent! set ttimeout            " Time out on key codes
