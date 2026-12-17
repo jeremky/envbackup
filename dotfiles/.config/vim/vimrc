@@ -35,6 +35,7 @@ silent! set spelllang=en,fr     " Spell checking languages
 silent! set ttimeoutlen=50      " No noticeable Esc delay
 silent! set ttimeout            " Time out on key codes
 silent! set nobackup            " No backup files
+silent! set noswapfile          " Disable swap files
 
 " ─── full Vim only (skipped by vim.tiny) ─────────────────────────────────
 if 1
