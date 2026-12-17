@@ -36,7 +36,7 @@ copy() {
   local src="$1" dest="$2" missing="$3"
   if [[ ! -e "$src" ]]; then
     [[ "$missing" == 1 ]] && error "File $src not found"
-    return
+    return 0
   fi
   mkdir -p "$(dirname "$dest")"
   cp -Rpv "$src" "$dest"
