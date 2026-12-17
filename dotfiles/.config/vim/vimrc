@@ -238,11 +238,10 @@ if 1
 
   call s:StatusSetup()
 
+  " Set up the statusline at startup and on colorscheme change
   augroup statusline
     autocmd!
-    " Re-check after a colorscheme change
     autocmd ColorScheme * call s:StatusSetup()
-    " Refresh mode label immediately (Vim 8.2.3430+)
     if exists('##ModeChanged')
       autocmd ModeChanged * redrawstatus
     endif
