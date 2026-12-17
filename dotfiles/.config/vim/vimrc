@@ -51,10 +51,6 @@ if 1
 
   " Completion
   silent! set completeopt=menuone,noselect,popup  " No auto-insert, preview in popup
-  silent! set complete=.,w,b,u,t                  " Sources: buffers, windows, tags
-
-  " Completion
-  silent! set completeopt=menuone,noselect,popup  " No auto-insert, preview in popup
   silent! set complete=.,w,b,u,t,o,kspell         " buffers, windows, tags, omnifunc, spell
 
   " Invisible characters (shown with F3)
@@ -74,6 +70,9 @@ if 1
 
   " Built-in commentary plugin on Vim 9.1+
   try | packadd! comment | catch | endtry
+
+  " Briefly highlight yanked text
+  try | packadd! hlyank | catch | endtry
 
   " ─── functions ─────────────────────────────────────────────────────────
 
