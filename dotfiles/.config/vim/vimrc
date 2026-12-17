@@ -30,11 +30,11 @@ silent! set splitbelow          " Horizontal splits go below
 silent! set splitright          " Vertical splits go right
 
 " Misc
+silent! set nomodeline          " Disable modelines
 silent! set spelllang=en,fr     " Spell checking languages
 silent! set ttimeoutlen=50      " No noticeable Esc delay
 silent! set ttimeout            " Time out on key codes
 silent! set nobackup            " No backup files
-silent! set mouse=              " Mouse off by default
 
 " ─── full Vim only (skipped by vim.tiny) ─────────────────────────────────
 if 1
@@ -140,6 +140,9 @@ if 1
 
   augroup vimrc
     autocmd!
+
+    " Force mouse disabled
+    autocmd VimEnter * set mouse=
 
     " Restore last cursor position
     autocmd BufReadPost *
