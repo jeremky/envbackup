@@ -32,7 +32,7 @@ else
     PROMPT="%F{$sapphire}%n%F{$grey}@%F{$mauve}%m %F{$grey}%~ %F{$sapphire}%(!.#.$) %f"
   fi
 fi
-unset marroon sky red blue sapphire grey mauve
+unset maroon sky red blue sapphire grey mauve
 
 # terminal title
 [[ -n $SSH_CONNECTION ]] && _title_host='%n@%m: '
