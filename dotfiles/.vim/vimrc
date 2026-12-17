@@ -57,12 +57,6 @@ if 1
   if stridx(&t_ti, "\e[2 q") < 0 | let &t_ti .= "\e[2 q" | endif
   if stridx(&t_te, "\e[0 q") < 0 | let &t_te .= "\e[0 q" | endif
 
-  " Automatic nohlsearch disable
-  try | packadd! nohlsearch | catch | endtry
-
-  " Briefly highlight yanked text
-  try | packadd! hlyank | catch | endtry
-
   " ─── functions ─────────────────────────────────────────────────────────
 
   " Toggle line numbers and mouse
