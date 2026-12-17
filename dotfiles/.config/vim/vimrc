@@ -53,6 +53,10 @@ if 1
   silent! set completeopt=menuone,noselect,popup  " No auto-insert, preview in popup
   silent! set complete=.,w,b,u,t                  " Sources: buffers, windows, tags
 
+  " Completion
+  silent! set completeopt=menuone,noselect,popup  " No auto-insert, preview in popup
+  silent! set complete=.,w,b,u,t,o,kspell         " buffers, windows, tags, omnifunc, spell
+
   " Invisible characters (shown with F3)
   let &listchars = "eol:$,space:\u00B7,tab:\u25B8\ ,trail:\u00B7"
 
@@ -117,15 +121,13 @@ if 1
   inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
   inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
 
-  " Auto-close braces, brackets and parentheses
-  inoremap { {}<C-g>U<Left>
-  inoremap [ []<C-g>U<Left>
-  inoremap ( ()<C-g>U<Left>
+  " ─── auto-closing pairs ────────────────────────────────────────────────
 
-  " Typing the closing char skips over an existing one
-  inoremap <expr> } getline('.')[col('.') - 1] ==# '}' ? "\<C-g>U\<Right>" : '}'
-  inoremap <expr> ] getline('.')[col('.') - 1] ==# ']' ? "\<C-g>U\<Right>" : ']'
-  inoremap <expr> ) getline('.')[col('.') - 1] ==# ')' ? "\<C-g>U\<Right>" : ')'
+  " Opening char adds its pair, typing the closing char skips over an existing one
+  for [s:open, s:close] in [['{', '}'], ['[', ']'], ['(', ')']]
+    exe printf('inoremap %s %s%s<C-g>U<Left>', s:open, s:open, s:close)
+    exe printf('inoremap <expr> %s getline(".")[col(".") - 1] ==# "%s" ? "\<C-g>U\<Right>" : "%s"', s:close, s:close, s:close)
+  endfor
 
   " Backspace inside an empty pair deletes both chars
   inoremap <expr> <BS> index(['()', '[]', '{}'], strpart(getline('.'), col('.') - 2, 2)) >= 0
@@ -181,20 +183,26 @@ if 1
 
   " mode() letter -> [label, color]
   let s:modes = {
-        \ 'n': ['NOR', 'blue'],     'i': ['INS', 'teal'],
-        \ 'v': ['VIS', 'mauve'],    'V': ['V-L', 'mauve'],
+        \ 'n': ['NOR', 'blue'], 'i': ['INS', 'teal'],
+        \ 'v': ['VIS', 'mauve'], 'V': ['V-L', 'mauve'],
         \ "\<C-v>": ['V-B', 'mauve'],
-        \ 's': ['SEL', 'mauve'],    'S': ['S-L', 'mauve'],
+        \ 's': ['SEL', 'mauve'], 'S': ['S-L', 'mauve'],
         \ "\<C-s>": ['S-B', 'mauve'],
-        \ 'R': ['REP', 'red'],      'c': ['CMD', 'peach'],
+        \ 'R': ['REP', 'red'], 'c': ['CMD', 'peach'],
         \ 't': ['TER', 'green'],
         \ }
 
-  " Catppuccin Mocha colors
+  " Catppuccin Mocha colors (only those used below)
   let s:c = {
-        \ 'blue': '#89b4fa', 'green': '#a6e3a1', 'teal': '#94e2d5', 'mauve': '#cba6f7', 'red': '#f38ba8',
-        \ 'peach': '#fab387', 'text': '#cdd6f4', 'subtext0': '#a6adc8',
+        \ 'blue': '#89b4fa', 'green': '#a6e3a1', 'teal': '#94e2d5', 'mauve': '#cba6f7',
+        \ 'red': '#f38ba8', 'peach': '#fab387', 'subtext0': '#a6adc8',
         \ 'overlay0': '#6c7086', 'surface2': '#585b70', 'mantle': '#181825',
+        \ }
+
+  " Statusline groups: name -> foreground (all on the mantle background)
+  let s:groups = {
+        \ 'StlFile': 'subtext0', 'StlFlag': 'peach', 'StlRO': 'red',
+        \ 'StlInfo': 'overlay0', 'StlInactive': 'surface2',
         \ }
 
   " Build the statusline: mode, file, modified | filetype, position
@@ -206,14 +214,8 @@ if 1
     return '%#StlMode_' . l:color . '# ' . l:label . ' '
           \ . '%#StlFile# %t%( %#StlFlag#%m%#StlRO#%r%)'
           \ . '%#StlInfo#%='
-          \ . '%{&ff} | %{&fenc!=#""?&fenc:&enc}%( | %{&ft}%)  '
-          \ . '%#StlPos#%l:%v '
-  endfunction
-
-  " Highlight a group with palette colors
-  function! s:Hi(group, fg, bg, ...) abort
-    let l:attr = a:0 ? a:1 : 'NONE'
-    exe printf('hi %s guifg=%s guibg=%s gui=%s cterm=%s', a:group, s:c[a:fg], s:c[a:bg], l:attr, l:attr)
+          \ . '%{&ff} | %{&fenc!=#""?&fenc:&enc}%( | %{&ft}%) '
+          \ . '%#StlFile#%l:%v '
   endfunction
 
   " Minimal statusline on a single background
@@ -222,17 +224,13 @@ if 1
       set statusline& showmode
       return
     endif
-    set statusline=%!StatusLine()
-    set noshowmode
-    for l:color in uniq(sort(map(values(s:modes), 'v:val[1]')))
-      call s:Hi('StlMode_' . l:color, 'mantle', l:color, 'bold')
+    set statusline=%!StatusLine() noshowmode
+    for [l:group, l:fg] in items(s:groups)
+      exe printf('hi %s guifg=%s guibg=%s gui=NONE cterm=NONE', l:group, s:c[l:fg], s:c.mantle)
     endfor
-    call s:Hi('StlFile',     'subtext0', 'mantle')
-    call s:Hi('StlFlag',     'peach',    'mantle')
-    call s:Hi('StlRO',       'red',      'mantle')
-    call s:Hi('StlInfo',     'overlay0', 'mantle')
-    call s:Hi('StlPos',      'subtext0', 'mantle')
-    call s:Hi('StlInactive', 'surface2', 'mantle')
+    for l:color in uniq(sort(map(values(s:modes), 'v:val[1]')))
+      exe printf('hi StlMode_%s guifg=%s guibg=%s gui=bold cterm=bold', l:color, s:c.mantle, s:c[l:color])
+    endfor
   endfunction
 
   call s:StatusSetup()
