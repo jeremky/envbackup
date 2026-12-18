@@ -86,11 +86,11 @@ fi
 
 # fd: enhanced find
 if command -v fdfind &>/dev/null; then
-  alias fd='fdfind -HI'
-  export FZF_DEFAULT_COMMAND='fdfind -HI'
+  alias fd='fdfind -HI -E .git'
+  export FZF_DEFAULT_COMMAND='fdfind -HI -E .git'
 elif command -v fd &>/dev/null; then
-  alias fd='fd -HI'
-  export FZF_DEFAULT_COMMAND='fd -HI'
+  alias fd='fd -HI -E .git'
+  export FZF_DEFAULT_COMMAND='fd -HI -E .git'
 fi
 
 # fzf: fuzzy finder
