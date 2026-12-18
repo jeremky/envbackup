@@ -124,7 +124,7 @@ zipd() { for file in "$@"; do /usr/bin/zip -r "${file%/}.zip" "$file"; done; }
 # Turn scripts into aliases
 scripts=~/Documents/scripts
 if [[ -d $scripts ]]; then
-  for i in "$scripts"/*N; do
+  for i in "$scripts"/*; do
     scr=${i##*/}
     [[ -f "$scripts/$scr/$scr.sh" ]] && alias $scr="$scripts/$scr/$scr.sh"
   done
