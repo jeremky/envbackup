@@ -62,18 +62,12 @@ fi
 # fd: enhanced find
 if command -v fd &>/dev/null; then
   alias fd='fd -HI'
-  export FZF_DEFAULT_COMMAND='fd -HI'
+  export FZF_DEFAULT_COMMAND='fd -HI -E .git'
 fi
 
 # fzf: fuzzy finder with Catppuccin Mocha theme
 if command -v fzf &>/dev/null; then
-  source <(fzf --zsh)
-  export FZF_DEFAULT_OPTS=" \
-    --color=bg+:#313244,bg:#1E1E2E,spinner:#F5E0DC,hl:#F38BA8 \
-    --color=fg:#CDD6F4,header:#F38BA8,info:#CBA6F7,pointer:#F5E0DC \
-    --color=marker:#B4BEFE,fg+:#CDD6F4,prompt:#CBA6F7,hl+:#F38BA8 \
-    --color=selected-bg:#45475A \
-    --color=border:#6C7086,label:#CDD6F4"
+  _cache_init fzf --zsh
 fi
 
 # homebrew: package manager
@@ -97,7 +91,7 @@ command -v ss &>/dev/null && alias ssp='ss -tunlH | grep'
 command -v zedit &>/dev/null && alias zed='zedit'
 
 # zoxide: enhanced cd
-command -v zoxide &>/dev/null && eval "$(zoxide init zsh)"
+command -v zoxide &>/dev/null && _cache_init zoxide init zsh
 
 # ─── functions ───────────────────────────────────────────────────────────
 
@@ -130,7 +124,7 @@ zipd() { for file in "$@"; do /usr/bin/zip -r "${file%/}.zip" "$file"; done; }
 # Turn scripts into aliases
 scripts=~/Documents/scripts
 if [[ -d $scripts ]]; then
-  for i in "$scripts"/*; do
+  for i in "$scripts"/*N; do
     scr=${i##*/}
     [[ -f "$scripts/$scr/$scr.sh" ]] && alias $scr="$scripts/$scr/$scr.sh"
   done
