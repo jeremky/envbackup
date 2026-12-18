@@ -130,11 +130,6 @@ if command -v vim &>/dev/null; then
   alias vi='vim -O'
 fi
 
-# vim.tiny: simplified vim
-if command -v vim.tiny &>/dev/null; then
-  alias vt='vim.tiny -O'
-fi
-
 # zoxide: enhanced cd
 if [[ "$EUID" -ne 0 ]] && command -v zoxide &>/dev/null; then
   eval "$(zoxide init bash)"
