@@ -19,9 +19,6 @@
       "class": "org.gnome.DejaDup"
     },
     {
-      "class": "proton.vpn.app.gtk"
-    },
-    {
       "class": "org.gnome.TextEditor"
     }
   ],
