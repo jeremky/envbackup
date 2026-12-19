@@ -65,7 +65,7 @@ if command -v fd &>/dev/null; then
   export FZF_DEFAULT_COMMAND='fd -HI -E .git'
 fi
 
-# fzf: fuzzy finder with Catppuccin Mocha theme
+# fzf: fuzzy finder
 if command -v fzf &>/dev/null; then
   _cache_init fzf --zsh
 fi
