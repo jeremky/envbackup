@@ -161,7 +161,7 @@ fi
 # ─── scripts ─────────────────────────────────────────────────────────────
 
 # Turn scripts into aliases
-scripts=~/Documents/scripts
+scripts=~/.local/scripts
 if [[ -d $scripts ]]; then
   for i in "$scripts"/*; do
     scr=${i##*/}
