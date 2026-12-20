@@ -149,12 +149,23 @@ diskbench() {
   rm testfile
 }
 
+# gencert : create a certificate with certbot
+if command -v certbot &>/dev/null; then
+  gencert() { sudo certbot certonly --standalone -d "$1"; }
+fi
+
+# newuser : create service account
+newuser() {
+  sudo adduser --no-create-home -q --disabled-password --comment "" "$1"
+  echo "Utilisateur $1 créé. ID : $(id -u "$1")"
+}
+
 # tarc/tarx: create/extract tar.gz archives
 tarc() { for file in "$@"; do tar czvf "${file%/}.tar.gz" "$file"; done; }
 tarx() { for file in "$@"; do tar xzvf "$file"; done; }
 
 # zipd: create one zip archive per given file/directory
-if [[ -x /usr/bin/zip ]]; then
+if command -v zip &>/dev/null; then
   zipd() { for file in "$@"; do /usr/bin/zip -r "${file%/}.zip" "$file"; done; }
 fi
 
