@@ -48,7 +48,7 @@ fi
 command -v colordiff &>/dev/null && alias diff='colordiff'
 
 # duf: show filesystems
-command -v duf &>/dev/null && alias df='duf -hide special'
+command -v duf &>/dev/null && alias df='duf -hide special -hide-mp /boot'
 
 # dust: enhanced du
 command -v dust &>/dev/null && alias dus='dust -rb'
