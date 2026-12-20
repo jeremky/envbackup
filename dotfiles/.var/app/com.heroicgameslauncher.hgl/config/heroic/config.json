@@ -55,7 +55,6 @@
     "noTrayIcon": false,
     "showValveProton": false,
     "steamGridDbApiKey": "",
-    "disableGOGPresence": false,
     "experimentalFeatures": {
       "enableHelp": false,
       "cometSupport": true,

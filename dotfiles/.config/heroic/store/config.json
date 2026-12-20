@@ -57,14 +57,13 @@
 		"advertiseAvxForRosetta": false,
 		"noTrayIcon": false,
 		"showValveProton": false,
-		"steamGridDbApiKey": "",
-		"disableGOGPresence": false
+		"steamGridDbApiKey": ""
 	},
 	"window-props": {
 		"x": 22,
 		"y": 19,
-		"width": 1523,
-		"height": 819,
+		"width": 1293,
+		"height": 772,
 		"maximized": false
 	},
 	"userInfo": {
@@ -107,10 +106,6 @@
 				"title": "Among Us"
 			},
 			{
-				"appName": "1207658845",
-				"title": "Another World: 20th Anniversary Edition"
-			},
-			{
 				"appName": "888fabb7d07b430691ae22796f2cb530",
 				"title": "Arcade Paradise"
 			},
@@ -121,10 +116,6 @@
 			{
 				"appName": "01805192c8074820b1257fcfd97f2648",
 				"title": "art of rally Standard Edition"
-			},
-			{
-				"appName": "1485834662",
-				"title": "Ashworld"
 			},
 			{
 				"appName": "77f83ebadd0543ec938020fb68dc49bb",
@@ -143,14 +134,6 @@
 				"title": "Aven Colony"
 			},
 			{
-				"appName": "1207666373",
-				"title": "Baldur's Gate II: Enhanced Edition"
-			},
-			{
-				"appName": "1207666353",
-				"title": "Baldur's Gate: Enhanced Edition"
-			},
-			{
 				"appName": "b3cb6e007019430ebb1dd87f6e8c87d3",
 				"title": "Bear and Breakfast"
 			},
@@ -159,28 +142,8 @@
 				"title": "Behind the Frame: The Finest Scenery"
 			},
 			{
-				"appName": "1372090895",
-				"title": "Berserk Boy"
-			},
-			{
 				"appName": "3a0cae9455844390ad00505a704d641e",
 				"title": "Beyond Blue"
-			},
-			{
-				"appName": "1806891286",
-				"title": "BioShock® 2"
-			},
-			{
-				"appName": "2022341186",
-				"title": "BioShock™"
-			},
-			{
-				"appName": "1837805079",
-				"title": "Blood Omen: Legacy of Kain"
-			},
-			{
-				"appName": "1901494026",
-				"title": "Blood West"
 			},
 			{
 				"appName": "7786b355a13b47a6b3915335117cd0b2",
@@ -255,14 +218,6 @@
 				"title": "CLeM"
 			},
 			{
-				"appName": "1785804341",
-				"title": "Close To The Sun"
-			},
-			{
-				"appName": "1964712512",
-				"title": "Colt Canyon"
-			},
-			{
 				"appName": "Calluna",
 				"title": "Control"
 			},
@@ -303,10 +258,6 @@
 				"title": "Deadtime Defenders"
 			},
 			{
-				"appName": "1566969207",
-				"title": "Death Squared"
-			},
-			{
 				"appName": "65d73e3be8824829b5b788bd849b6559",
 				"title": "Death's Door"
 			},
@@ -335,10 +286,6 @@
 				"title": "Deus Ex - Mankind Divided"
 			},
 			{
-				"appName": "1370227705",
-				"title": "Deus Ex: Human Revolution - Director’s Cut"
-			},
-			{
 				"appName": "Honeycreeper",
 				"title": "Diabotical"
 			},
@@ -357,10 +304,6 @@
 			{
 				"appName": "verdi",
 				"title": "Dragon Age : Inquisition - Édition Jeu de l'année"
-			},
-			{
-				"appName": "1816031813",
-				"title": "Duck Paradox"
 			},
 			{
 				"appName": "1e9c3a9a10c6463e9c065f371b8b42bf",
@@ -383,10 +326,6 @@
 				"title": "Elite Dangerous"
 			},
 			{
-				"appName": "1832934376",
-				"title": "EMPTY SHELL"
-			},
-			{
 				"appName": "4ec72fd8cbd94aa4acc61624c68fbc4f",
 				"title": "Epistory - Typing Chronicles"
 			},
@@ -403,20 +342,8 @@
 				"title": "F.I.S.T.: Forged In Shadow Torch"
 			},
 			{
-				"appName": "1440148836",
-				"title": "Fallout"
-			},
-			{
-				"appName": "1440151285",
-				"title": "Fallout 2"
-			},
-			{
 				"appName": "74034e8449f2470d9f45115f3a49f9aa",
 				"title": "Fallout 2: A Post Nuclear Role Playing Game"
-			},
-			{
-				"appName": "1454315831",
-				"title": "Fallout 3: Game of the Year Edition"
 			},
 			{
 				"appName": "908f75e7f1624819a70c27f543741dcd",
@@ -431,10 +358,6 @@
 				"title": "Fallout: New Vegas"
 			},
 			{
-				"appName": "1454587428",
-				"title": "Fallout: New Vegas Ultimate Edition"
-			},
-			{
 				"appName": "7ec86711ef70447fbfd4370ba9f185c6",
 				"title": "Felix The Reaper"
 			},
@@ -447,24 +370,12 @@
 				"title": "Foretales"
 			},
 			{
-				"appName": "1654564600",
-				"title": "Fort Solis"
-			},
-			{
 				"appName": "Fortnite",
 				"title": "Fortnite"
 			},
 			{
-				"appName": "1974250642",
-				"title": "FRAMED Collection"
-			},
-			{
 				"appName": "c95f2c3e2e8b41f1bb9de3036e53f319",
 				"title": "Freshly Frosted"
-			},
-			{
-				"appName": "1921398290",
-				"title": "Gamedec - Definitive Edition"
 			},
 			{
 				"appName": "61cc250618f94809a3ef6837c8d69445",
@@ -479,16 +390,8 @@
 				"title": "Godzilla Voxel Wars"
 			},
 			{
-				"appName": "1265338731",
-				"title": "Golf With Your Friends"
-			},
-			{
 				"appName": "78847ec04bb348ba83d00a44896b80a3",
 				"title": "Gravity Circuit"
-			},
-			{
-				"appName": "1342466874",
-				"title": "GRIP"
 			},
 			{
 				"appName": "fab83c3bf3d449718e042d44369e7fb6",
@@ -497,18 +400,6 @@
 			{
 				"appName": "25b902f42cf04b17bc8a3db2f7292d58",
 				"title": "Guacamelee! Super Turbo Championship Edition"
-			},
-			{
-				"appName": "1709371377",
-				"title": "Gunslugs"
-			},
-			{
-				"appName": "1679659438",
-				"title": "Gunslugs 2"
-			},
-			{
-				"appName": "1299228602",
-				"title": "Gunslugs 3: Rogue Tactics"
 			},
 			{
 				"appName": "ad57f5278b2f4a3b94b18d450f7736ae",
@@ -525,10 +416,6 @@
 			{
 				"appName": "3e02273b543f4ff0a1c24d3b534a9ac3",
 				"title": "Hell Let Loose"
-			},
-			{
-				"appName": "1547269859",
-				"title": "Hero's Hour"
 			},
 			{
 				"appName": "bb406082b69a47208489d3616b22b5c2",
@@ -555,10 +442,6 @@
 				"title": "Ironcast"
 			},
 			{
-				"appName": "1603513052",
-				"title": "Jupiter Hell"
-			},
-			{
 				"appName": "70883ed009994efe86d00a5fb8f2b52e",
 				"title": "Jurassic World Evolution 2"
 			},
@@ -583,20 +466,8 @@
 				"title": "KillingFloor2Beta"
 			},
 			{
-				"appName": "1207659101",
-				"title": "Legacy of Kain: Blood Omen 2"
-			},
-			{
-				"appName": "1207659088",
-				"title": "Legacy of Kain: Defiance (2003)"
-			},
-			{
 				"appName": "86982262b877446db74928dce458c3e7",
 				"title": "LEGO® 2K Drive"
-			},
-			{
-				"appName": "1731318270",
-				"title": "LEGO® Star Wars™ - The Complete Saga"
 			},
 			{
 				"appName": "fdf3e1fda2ea4a7384c3cc7b0e7267ed",
@@ -623,18 +494,6 @@
 				"title": "Machinarium"
 			},
 			{
-				"appName": "1816059595",
-				"title": "Mafia II (Classic)"
-			},
-			{
-				"appName": "1449710114",
-				"title": "Mafia II: Definitive Edition"
-			},
-			{
-				"appName": "1578751750",
-				"title": "Mafia III: Definitive Edition"
-			},
-			{
 				"appName": "Turtle",
 				"title": "Maneater"
 			},
@@ -645,10 +504,6 @@
 			{
 				"appName": "49550aa9fcd74552ae07c4e9f2c262fe",
 				"title": "Marvel's Midnight Suns"
-			},
-			{
-				"appName": "1438861093",
-				"title": "Meganoid"
 			},
 			{
 				"appName": "Speedwell",
@@ -689,14 +544,6 @@
 			{
 				"appName": "a9999cf992d74279b410a0ac9608e153",
 				"title": "Neko Ghost, Jump!"
-			},
-			{
-				"appName": "1207658890",
-				"title": "Neverwinter Nights Diamond"
-			},
-			{
-				"appName": "1097893768",
-				"title": "Neverwinter Nights: Enhanced Edition"
 			},
 			{
 				"appName": "9598a70268124b108d80af9d873917b5",
@@ -747,10 +594,6 @@
 				"title": "Pillars of Eternity - Definitive Edition"
 			},
 			{
-				"appName": "1812138501",
-				"title": "Planet of Lana"
-			},
-			{
 				"appName": "31d26cc98fcd4aa9920315f03b55ad0b",
 				"title": "Project Winter"
 			},
@@ -759,24 +602,8 @@
 				"title": "Quake"
 			},
 			{
-				"appName": "1947927225",
-				"title": "Quake II"
-			},
-			{
-				"appName": "1441704824",
-				"title": "Quake II (Original)"
-			},
-			{
 				"appName": "Weaver",
 				"title": "Rebel Galaxy"
-			},
-			{
-				"appName": "1688702977",
-				"title": "Residual"
-			},
-			{
-				"appName": "1741027632",
-				"title": "Right and Down"
 			},
 			{
 				"appName": "588cec64448242d8b61188205d97f887",
@@ -819,10 +646,6 @@
 				"title": "Saints Row The Third Remastered"
 			},
 			{
-				"appName": "1435738629",
-				"title": "Saints Row®: The Third™ Remastered"
-			},
-			{
 				"appName": "dbee85010fa34bef9f3611faee19220e",
 				"title": "Sands of Aura"
 			},
@@ -851,10 +674,6 @@
 				"title": "Sheltered"
 			},
 			{
-				"appName": "1104084973",
-				"title": "Shogun Showdown"
-			},
-			{
 				"appName": "Kinglet",
 				"title": "Sid Meier's Civilization VI"
 			},
@@ -871,10 +690,6 @@
 				"title": "SkyDrift Infinity"
 			},
 			{
-				"appName": "1276268370",
-				"title": "Snake Core"
-			},
-			{
 				"appName": "f8b6cc851ab34f5f9f07654426dc2429",
 				"title": "Sniper Ghost Warrior Contracts"
 			},
@@ -887,10 +702,6 @@
 				"title": "Songs of Silence"
 			},
 			{
-				"appName": "1538951699",
-				"title": "Space Grunts"
-			},
-			{
 				"appName": "ab9bdfa5a0c945f69b9e7d651990cb14",
 				"title": "STALZONE"
 			},
@@ -899,20 +710,8 @@
 				"title": "STAR WARS™ Battlefront™ II: Celebration Edition"
 			},
 			{
-				"appName": "1422286819",
-				"title": "STAR WARS™ Jedi Knight: Dark Forces II"
-			},
-			{
-				"appName": "1422285784",
-				"title": "STAR WARS™ Jedi Knight: Dark Forces II - Mysteries of the Sith"
-			},
-			{
 				"appName": "800ab4cd7b3b4b1cae4b5bff81cdfa1a",
 				"title": "Steelrising"
-			},
-			{
-				"appName": "1549126051",
-				"title": "Sugardew Island"
 			},
 			{
 				"appName": "2420b50453144c07b3b847fff941275d",
@@ -951,10 +750,6 @@
 				"title": "The Bridge"
 			},
 			{
-				"appName": "1163487128",
-				"title": "The Coma: Recut"
-			},
-			{
 				"appName": "Peony",
 				"title": "The Escapists"
 			},
@@ -967,16 +762,8 @@
 				"title": "The Forest Quartet"
 			},
 			{
-				"appName": "1198537397",
-				"title": "The Gunk"
-			},
-			{
 				"appName": "8e4f8dc250364e30aef276555bba1734",
 				"title": "The Lord of The Rings: Return to Moria™"
-			},
-			{
-				"appName": "1242541569",
-				"title": "The Outer Worlds"
 			},
 			{
 				"appName": "Rosemallow",
@@ -987,20 +774,12 @@
 				"title": "The Outer Worlds: Spacer's Choice Edition"
 			},
 			{
-				"appName": "1986509485",
-				"title": "The Outer Worlds: Spacer’s Choice Edition"
-			},
-			{
 				"appName": "19a750a7d7974f9291c0584feedb94b0",
 				"title": "The Silent Age"
 			},
 			{
 				"appName": "7b8fb449c8d3404ba7eda9cd4da1401b",
 				"title": "The Spectrum Retreat"
-			},
-			{
-				"appName": "1655492231",
-				"title": "The Town of Light"
 			},
 			{
 				"appName": "39a0313492c84cf79b119efb09df90e5",
@@ -1017,10 +796,6 @@
 			{
 				"appName": "eb6ddfb245f647e2bb6902f52f38a535",
 				"title": "Tiny Tina's Wonderlands"
-			},
-			{
-				"appName": "1407750955",
-				"title": "Tomb Raider I-III Remastered Starring Lara Croft"
 			},
 			{
 				"appName": "41d39dac6c9d43f69a23d4dfca2aa0c0",
@@ -1075,10 +850,6 @@
 				"title": "We Were Here Together"
 			},
 			{
-				"appName": "1993411830",
-				"title": "Weakless"
-			},
-			{
 				"appName": "0ad0ed7b851c46378f9fcac07b72b548",
 				"title": "Wildgate"
 			},
@@ -1111,14 +882,6 @@
 				"title": "WRC Generations"
 			},
 			{
-				"appName": "1558688142",
-				"title": "XCOM: Enemy Unknown Complete Pack"
-			},
-			{
-				"appName": "1482002159",
-				"title": "XCOM® 2"
-			},
-			{
 				"appName": "3acb0920074446e8baaa4c249200d892",
 				"title": "Yoku's Island Express"
 			},
@@ -1133,10 +896,6 @@
 			{
 				"appName": "71d86610f6d4447086528778da3c384e",
 				"title": "Zoeti"
-			},
-			{
-				"appName": "1976780992",
-				"title": "Zoria: Age of Shattering"
 			}
 		]
 	}

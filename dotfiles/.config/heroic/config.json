@@ -54,8 +54,7 @@
     "advertiseAvxForRosetta": false,
     "noTrayIcon": false,
     "showValveProton": false,
-    "steamGridDbApiKey": "",
-    "disableGOGPresence": false
+    "steamGridDbApiKey": ""
   },
   "version": "v0"
 }
