@@ -17,7 +17,15 @@ else
   fi
 fi
 dir=$(dirname "$(realpath "$0")")
+
+# Try ID first, then each ID_LIKE entry
 list="$dir/config/$ID.cfg"
+for id in $ID $ID_LIKE; do
+  if [[ -f "$dir/config/$id.cfg" ]]; then
+    list="$dir/config/$id.cfg"
+    break
+  fi
+done
 
 # Check user
 if [[ "$EUID" -eq 0 ]]; then
