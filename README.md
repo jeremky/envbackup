@@ -4,16 +4,21 @@ Backs up your user's environment configuration files.
 
 ## Usage
 
-1. Get your distribution's ID. To do so, run the following command in your
-   terminal:
+1. Get your distribution's `ID` and `ID_LIKE`. To do so, run the following
+   command in your terminal:
 
    ```bash
-   grep "^ID=" /etc/os-release | cut -d= -f2 | tr -d '"'
+   grep -E "^ID(_LIKE)?=" /etc/os-release
    ```
 
-2. Create a `config/<your_os>.cfg` file and add the files/directories from your
-   `home` directory to back up (paths relative to your `home` directory, one per
-   line)
+   The script tries `ID` first, then each entry of `ID_LIKE`, and uses the
+   first matching `config/<your_os>.cfg` file. For example, Ubuntu or Linux
+   Mint (`ID_LIKE` containing `debian`) use `config/debian.cfg`. On macOS, the
+   ID is `macos`.
+
+2. If no file matches, create a `config/<your_os>.cfg` file and add the
+   files/directories from your `home` directory to back up (paths relative to
+   your `home` directory, one per line)
 
 3. Run the script:
 
