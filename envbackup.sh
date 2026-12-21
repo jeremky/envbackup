@@ -12,7 +12,7 @@ if [[ "$OSTYPE" == darwin* ]]; then
 else
   # shellcheck disable=1091
   if ! . /etc/os-release 2>/dev/null; then
-    error "File /etc/os-release not found, unable to detect the distribution!"
+    error "Unable to detect the distribution!"
     exit 1
   fi
 fi
