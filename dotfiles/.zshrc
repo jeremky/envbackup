@@ -108,7 +108,3 @@ bindkey "\e[6~"   history-beginning-search-forward  # PgDn
 
 # completion
 bindkey '^[[Z'    reverse-menu-complete             # Shift+Tab
-
-# ─── syntax highlighting (must stay last) ────────────────────────────────
-f=${HOMEBREW_PREFIX:-/usr}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-[[ -f $f ]] && source $f; unset f
