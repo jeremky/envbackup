@@ -93,6 +93,11 @@ if 1
   function! ReindentFile()
     let l:view = winsaveview()
     keepjumps normal! gg=G
+    if !empty(&equalprg) && v:shell_error
+      let l:err = getline(1)
+      silent undo
+      echohl ErrorMsg | echomsg l:err | echohl None
+    endif
     call winrestview(l:view)
   endfunction
 
