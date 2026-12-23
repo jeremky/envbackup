@@ -154,12 +154,6 @@ if command -v certbot &>/dev/null; then
   gencert() { sudo certbot certonly --standalone -d "$1"; }
 fi
 
-# newuser : create service account
-newuser() {
-  sudo adduser --no-create-home -q --disabled-password --comment "" "$1"
-  echo "Utilisateur $1 créé. ID : $(id -u "$1")"
-}
-
 # tarc/tarx: create/extract tar.gz archives
 tarc() { for file in "$@"; do tar czvf "${file%/}.tar.gz" "$file"; done; }
 tarx() { for file in "$@"; do tar xzvf "$file"; done; }
