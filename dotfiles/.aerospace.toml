@@ -50,6 +50,8 @@ on-window-detected = [
 # layout
 alt-slash = 'layout tiles horizontal vertical'
 alt-f = 'layout accordion tiles'
+alt-s = 'join-with left'
+alt-shift-s = ['flatten-workspace-tree', 'layout horizontal']
 
 # focus
 alt-q = 'focus dfs-next --boundaries-action wrap-around-the-workspace'
