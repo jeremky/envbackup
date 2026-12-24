@@ -51,6 +51,7 @@ if 1
   silent! set background=dark   " Dark terminal
 
   " Completion
+  silent! set autocomplete                        " Show completion menu while typing
   silent! set completeopt=menuone,noselect,popup  " No auto-insert, preview in popup
   silent! set complete=.,w,b,u,t,o,kspell         " buffers, windows, tags, omnifunc, spell
 
@@ -77,11 +78,10 @@ if 1
 
   " ─── functions ─────────────────────────────────────────────────────────
 
-  " Toggle line numbers, mouse and autocomplete
+  " Toggle line numbers and mouse
   function! ModeIDE()
     let l:on = empty(&mouse)
     let &mouse = l:on ? 'a' : ''
-    silent! let &autocomplete = l:on
     let &g:number = l:on
     for l:w in getwininfo()
       call setwinvar(l:w.winid, '&number', l:on)
