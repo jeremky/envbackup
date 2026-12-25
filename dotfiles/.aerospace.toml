@@ -58,10 +58,16 @@ alt-shift-s = ['flatten-workspace-tree', 'layout horizontal']
 
 # focus
 alt-q = 'focus dfs-next --boundaries-action wrap-around-the-workspace'
-ctrl-alt-left = 'focus left'
-ctrl-alt-down = 'focus down'
-ctrl-alt-up = 'focus up'
-ctrl-alt-right = 'focus right'
+alt-left = 'focus left'
+alt-down = 'focus down'
+alt-up = 'focus up'
+alt-right = 'focus right'
+
+# move
+ctrl-alt-left = 'move left'
+ctrl-alt-down = 'move down'
+ctrl-alt-up = 'move up'
+ctrl-alt-right = 'move right'
 
 # resize
 alt-minus = 'resize smart -50'
