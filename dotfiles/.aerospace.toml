@@ -50,6 +50,9 @@ on-window-detected = [
 
 [mode.main.binding]
 
+# apps
+alt-enter = "exec-and-forget osascript -e 'if application \"Ghostty\" is running then' -e 'tell application \"Ghostty\"' -e 'new window' -e 'activate' -e 'end tell' -e 'else' -e 'tell application \"Ghostty\" to activate' -e 'end if'"
+
 # layout
 alt-slash = 'layout tiles horizontal vertical'
 alt-f = 'layout accordion tiles'
