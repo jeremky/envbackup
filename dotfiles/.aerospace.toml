@@ -39,12 +39,12 @@ on-window-detected = [
 { if = 'test %{app-bundle-id} = dev.zed.Zed',           run = 'move-node-to-workspace 2' },
 { if = 'test %{app-bundle-id} = org.mozilla.firefox',   run = 'move-node-to-workspace 3' },
 { if = 'test %{app-bundle-id} = com.apple.Notes',       run = 'move-node-to-workspace 4' },
-{ if = 'test %{app-bundle-id} = com.apple.Safari',      run = 'move-node-to-workspace 7' },
 { if = 'test %{app-bundle-id} = com.hnc.Discord',       run = 'move-node-to-workspace 8' },
 { if = 'test %{app-bundle-id} = com.apple.Music',       run = 'move-node-to-workspace 9' },
 { if = 'test %{app-bundle-id} = com.apple.finder',      run = 'layout floating' },
 { if = 'test %{app-bundle-id} = com.apple.mail',        run = 'layout floating' },
 { if = 'test %{app-bundle-id} = com.apple.MobileSMS',   run = 'layout floating' },
+{ if = 'test %{app-bundle-id} = com.apple.Safari',      run = 'layout floating' },
 ]
 
 # ─── keybinds ────────────────────────────────────────────────────────────
