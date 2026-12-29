@@ -18,25 +18,23 @@ default-root-container-orientation = 'auto' # horizontal|vertical|auto
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 automatically-unhide-macos-hidden-apps = true # neutralize cmd-h
 on-mode-changed = ""
-focus-follows-mouse.enabled = false
+focus-follows-mouse.enabled = true
 key-mapping.preset = 'qwerty'
 
 # workspaces
 persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
 
 # gaps
-gaps.inner.horizontal = 20
-gaps.inner.vertical =   20
-gaps.outer.left =       20
-gaps.outer.bottom =     20
+gaps.inner.horizontal = 15 
+gaps.inner.vertical =   15
+gaps.outer.left =       15
+gaps.outer.bottom =     15
 gaps.outer.top =        10
-gaps.outer.right =      20
+gaps.outer.right =      15
 
 # ─── apps ────────────────────────────────────────────────────────────────
 
 on-window-detected = [
-# ghostty: only the first window goes to workspace 1, next ones stay on the current workspace
-{ if = 'test %{app-bundle-id} = com.mitchellh.ghostty', run = 'exec-and-forget [ "$(aerospace list-windows --monitor all --app-bundle-id com.mitchellh.ghostty --count)" -le 1 ] && aerospace move-node-to-workspace 1' },
 { if = 'test %{app-bundle-id} = dev.zed.Zed',           run = 'move-node-to-workspace 2' },
 { if = 'test %{app-bundle-id} = org.mozilla.firefox',   run = 'move-node-to-workspace 3' },
 { if = 'test %{app-bundle-id} = com.apple.Notes',       run = 'move-node-to-workspace 4' },
