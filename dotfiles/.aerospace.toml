@@ -18,7 +18,7 @@ default-root-container-orientation = 'auto' # horizontal|vertical|auto
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 automatically-unhide-macos-hidden-apps = true # neutralize cmd-h
 on-mode-changed = ""
-focus-follows-mouse.enabled = true
+focus-follows-mouse.enabled = false
 key-mapping.preset = 'qwerty'
 
 # workspaces
