@@ -25,12 +25,12 @@ key-mapping.preset = 'qwerty'
 persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
 
 # gaps
-gaps.inner.horizontal = 15 
-gaps.inner.vertical =   15
-gaps.outer.left =       15
-gaps.outer.bottom =     15
-gaps.outer.top =        5
-gaps.outer.right =      15
+gaps.inner.horizontal = 20 
+gaps.inner.vertical =   20
+gaps.outer.left =       20
+gaps.outer.bottom =     20
+gaps.outer.top =        10
+gaps.outer.right =      20
 
 # ─── apps ────────────────────────────────────────────────────────────────
 
