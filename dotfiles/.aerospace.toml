@@ -29,7 +29,7 @@ gaps.inner.horizontal = 15
 gaps.inner.vertical =   15
 gaps.outer.left =       15
 gaps.outer.bottom =     15
-gaps.outer.top =        10
+gaps.outer.top =        5
 gaps.outer.right =      15
 
 # ─── apps ────────────────────────────────────────────────────────────────
