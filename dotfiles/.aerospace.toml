@@ -35,15 +35,14 @@ gaps.outer.right =      20
 # ─── apps ────────────────────────────────────────────────────────────────
 
 on-window-detected = [
+# tiled
+{ if = 'test %{app-bundle-id} = com.mitchellh.ghostty', run = 'layout tiling' },
 { if = 'test %{app-bundle-id} = dev.zed.Zed',           run = 'move-node-to-workspace 2' },
 { if = 'test %{app-bundle-id} = org.mozilla.firefox',   run = 'move-node-to-workspace 3' },
-{ if = 'test %{app-bundle-id} = com.apple.Notes',       run = 'move-node-to-workspace 4' },
 { if = 'test %{app-bundle-id} = com.hnc.Discord',       run = 'move-node-to-workspace 8' },
 { if = 'test %{app-bundle-id} = com.apple.Music',       run = 'move-node-to-workspace 9' },
-{ if = 'test %{app-bundle-id} = com.apple.finder',      run = 'layout floating' },
-{ if = 'test %{app-bundle-id} = com.apple.mail',        run = 'layout floating' },
-{ if = 'test %{app-bundle-id} = com.apple.MobileSMS',   run = 'layout floating' },
-{ if = 'test %{app-bundle-id} = com.apple.Safari',      run = 'layout floating' },
+# floating (everything else)
+{ if = 'true', run = 'layout floating' },
 ]
 
 # ─── keybinds ────────────────────────────────────────────────────────────
@@ -60,7 +59,6 @@ ctrl-alt-m = 'fullscreen'
 ctrl-alt-s = 'join-with left'
 ctrl-alt-shift-s = ['flatten-workspace-tree', 'layout horizontal']
 
-# focus
 ctrl-alt-q = 'focus dfs-next --boundaries-action wrap-around-the-workspace'
 ctrl-alt-left = 'focus left'
 ctrl-alt-down = 'focus down'
@@ -88,7 +86,7 @@ ctrl-alt-6 = 'workspace 6'
 ctrl-alt-7 = 'workspace 7'
 ctrl-alt-8 = 'workspace 8'
 ctrl-alt-9 = 'workspace 9'
-ctrl-alt-tab = 'workspace-back-and-forth'
+alt-tab = 'workspace-back-and-forth'
 
 # move to workspace
 ctrl-alt-shift-1 = 'move-node-to-workspace --focus-follows-window 1'
