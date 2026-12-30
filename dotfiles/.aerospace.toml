@@ -58,7 +58,9 @@ ctrl-alt-f = 'layout accordion tiles'
 ctrl-alt-m = 'fullscreen'
 ctrl-alt-s = 'join-with left'
 ctrl-alt-shift-s = ['flatten-workspace-tree', 'layout horizontal']
+ctrl-alt-t = 'layout floating tiling' # toggle floating/tiling
 
+# focus
 ctrl-alt-q = 'focus dfs-next --boundaries-action wrap-around-the-workspace'
 ctrl-alt-left = 'focus left'
 ctrl-alt-down = 'focus down'
