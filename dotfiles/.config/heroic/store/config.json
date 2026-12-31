@@ -74,16 +74,16 @@
 	"games": {
 		"hidden": [
 			{
+				"appName": "98614687b212444c9ff0d42095f56cb3",
+				"title": "[REDACTED]"
+			},
+			{
 				"appName": "8ed927765f284f229cbf894326eec695",
 				"title": "1000xRESIST"
 			},
 			{
 				"appName": "4656facc740742a39e265b026e13d075",
 				"title": "20 Minutes Till Dawn"
-			},
-			{
-				"appName": "98614687b212444c9ff0d42095f56cb3",
-				"title": "[REDACTED]"
 			},
 			{
 				"appName": "e0fa47ae79514345823bff209ae29451",
@@ -452,6 +452,10 @@
 			{
 				"appName": "ac8f20a7931e4d63a1db4dc1267ec3d1",
 				"title": "Ironcast"
+			},
+			{
+				"appName": "5e37739a766b4457981d2992f93ac72c",
+				"title": "Islets"
 			},
 			{
 				"appName": "70883ed009994efe86d00a5fb8f2b52e",
