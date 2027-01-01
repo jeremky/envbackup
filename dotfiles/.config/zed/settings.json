@@ -47,15 +47,10 @@
   "agent_servers": {
     "mistral-vibe": {
       "default_config_options": {
+        "mode": "auto-approve",
         "model": "mistral-5-0-nano"
       },
       "type": "registry"
-    },
-    "claude-acp": {
-      "default_config_options": {
-        "mode": "auto",
-      },
-      "type": "registry",
     },
   },
 
@@ -119,18 +114,10 @@
     },
   },
 
-  "helix_mode": false,
-  "vim_mode": false,
-  "vim": {
-    "use_system_clipboard": "on_yank",
-    "use_smartcase_find": true,
-  },
-
   // ─── Code ─────────────────────────────────────────────────────────────
 
   "file_types": {
     "env": ["cfg", "conf", "cron"],
-    "JSON": ["lpl"],
     "Shell Script": ["comp"],
   },
 
@@ -160,20 +147,6 @@
       },
     },
   },
-
-  // ─── SSH ──────────────────────────────────────────────────────────────
-
-  // "ssh_connections": [
-  //   {
-  //     "host": "host",
-  //     "args": [],
-  //     "projects": [
-  //       {
-  //         "paths": ["/home/dir"],
-  //       },
-  //     ],
-  //   },
-  // ],
 
   // ─── Extensions ───────────────────────────────────────────────────────
 
