@@ -5,5 +5,5 @@ DefaultProfile=Catppuccin.profile
 ConfigVersion=1
 
 [MainWindow]
-MenuBar=Enabled
+MenuBar=Disabled
 ToolBarsMovable=Enabled
